@@ -1,0 +1,296 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Konto ist bereits konfiguriert",
+            "no_device": "Auf keinem deiner Geräte ist „Wo ist?“ aktiviert",
+            "reauth_successful": "Die erneute Authentifizierung war erfolgreich",
+            "session_fix_unsupported": "Diese Version von Home Assistant wird nicht unterstützt. Entferne iCloud Session Fix und starte Home Assistant neu."
+        },
+        "error": {
+            "accept_terms_failed": "Die aktualisierten Nutzungsbedingungen wurden nicht akzeptiert.",
+            "cannot_connect": "Verbindung fehlgeschlagen",
+            "icloud_start_failed": "Apple hat den Anmeldestart zweimal abgelehnt (-900007), bevor das Passwort geprüft wurde. Die Anmeldung wurde gestoppt.",
+            "invalid_auth": "Ungültige Authentifizierung",
+            "send_verification_code": "Senden des Bestätigungscodes fehlgeschlagen",
+            "unknown": "Unerwarteter Fehler",
+            "validate_verification_code": "Verifizierung des Bestätigungscodes fehlgeschlagen, erneut versuchen.",
+            "account_locked": "Apple hat diesen Apple Account gesperrt. Entsperre ihn bei Apple, bevor du es erneut versuchst.",
+            "sms_code_not_requested": "Fordere einen neuen SMS-Code an. Alternativ kannst du einen Code verwenden, der auf einem Apple-Gerät angezeigt wird.",
+            "verification_code_expired": "Dieser Bestätigungscode ist abgelaufen. Ein neuer Code wurde angefordert."
+        },
+        "initiate_flow": {
+            "user": "Konto hinzufügen"
+        },
+        "step": {
+            "accept_terms": {
+                "description": "Apple hat die Nutzungsbedingungen für deinen Apple Account aktualisiert. Der Zugriff auf iCloud bleibt gesperrt, bis du die neuen Bedingungen akzeptierst. Mit **OK** bestätigst du die aktualisierten Bedingungen, um fortzufahren. Die aktuellen Bedingungen findest du unter {terms_url}",
+                "title": "Aktualisierte Nutzungsbedingungen akzeptieren"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "password": "Hauptpasswort (MFA)",
+                    "username": "E-Mail",
+                    "use_separate_session": "Separate Sitzung für diesen Account verwenden"
+                },
+                "description": "Melde dich erneut für {username} an. Bei einer Kontosperre zuerst den Zugang bei Apple wiederherstellen.",
+                "title": "Bei iCloud anmelden für {name}",
+                "data_description": {
+                    "use_separate_session": "Nur bei Problemen mit der gespeicherten Sitzung. Die bisherige Sitzung bleibt erhalten. Bis zur erfolgreichen Anmeldung pausieren automatische Anmeldeversuche."
+                }
+            },
+            "trusted_device": {
+                "data": {
+                    "trusted_device": "Vertrauenswürdiges Gerät"
+                },
+                "description": "Wähle dein vertrauenswürdiges Gerät aus",
+                "title": "iCloud vertrauenswürdiges Gerät"
+            },
+            "user": {
+                "data": {
+                    "include_completed": "Erledigte Erinnerungen einblenden",
+                    "password": "Hauptpasswort (MFA)",
+                    "username": "E-Mail",
+                    "with_family": "Mit Familie"
+                },
+                "description": "Gib deine Anmeldedaten ein",
+                "title": "iCloud-Anmeldedaten"
+            },
+            "verification_code": {
+                "data": {
+                    "request_new_code": "Neuen Bestätigungscode anfordern",
+                    "verification_code": "Bestätigungscode",
+                    "code_from_apple_device": "Der Code wurde auf einem Apple-Gerät angezeigt"
+                },
+                "description": "Gib den Bestätigungscode ein. Lass die Option für Apple-Geräte aktiviert, wenn der Code auf deinem iPhone, iPad oder Mac angezeigt wurde. Deaktiviere sie für einen SMS-Code. Wenn du einen Code eingibst, lass die Anforderung eines neuen Codes deaktiviert.",
+                "title": "Apple-Account-Code"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "activation_lock": {
+                "name": "Aktivierungssperre"
+            },
+            "locating": {
+                "name": "Ortung aktiv"
+            },
+            "location_accurate": {
+                "name": "Ortung genau"
+            },
+            "location_current": {
+                "name": "Ortung aktuell"
+            },
+            "location_services": {
+                "name": "Ortungsdienste"
+            },
+            "lost_mode": {
+                "name": "„Verloren“-Modus"
+            },
+            "low_power_mode": {
+                "name": "Energiesparmodus"
+            },
+            "online": {
+                "name": "Online"
+            },
+            "remote_lock": {
+                "name": "Fernsperre"
+            },
+            "wipe_in_progress": {
+                "name": "Löschvorgang läuft"
+            }
+        },
+        "button": {
+            "play_sound": {
+                "name": "Ton abspielen"
+            }
+        },
+        "sensor": {
+            "altitude": {
+                "name": "Höhe"
+            },
+            "battery_status": {
+                "name": "Batteriestatus",
+                "state": {
+                    "charging": "Wird geladen",
+                    "full": "Voll",
+                    "not_charging": "Wird nicht geladen"
+                }
+            },
+            "device_status": {
+                "name": "Status",
+                "state": {
+                    "error": "Fehler",
+                    "offline": "Offline",
+                    "online": "Online",
+                    "pending": "Ausstehend",
+                    "unregistered": "Nicht registriert"
+                }
+            },
+            "floor_level": {
+                "name": "Etage"
+            },
+            "last_location": {
+                "name": "Zuletzt geortet"
+            },
+            "last_locked": {
+                "name": "Zuletzt gesperrt"
+            },
+            "last_lost": {
+                "name": "Zuletzt verloren"
+            },
+            "last_wiped": {
+                "name": "Zuletzt gelöscht"
+            },
+            "location_accuracy": {
+                "name": "Standortgenauigkeit"
+            },
+            "location_type": {
+                "name": "Standorttyp",
+                "state": {
+                    "cellular": "Mobilfunk",
+                    "gps": "GPS",
+                    "wifi": "WLAN"
+                }
+            },
+            "owner": {
+                "name": "Eigentümer"
+            }
+        }
+    },
+    "exceptions": {
+        "account_not_initialized": {
+            "message": "Konto nicht initialisiert: {entry}"
+        },
+        "album_not_found": {
+            "message": "Album nicht gefunden"
+        },
+        "album_type_not_specified": {
+            "message": "Albumtyp nicht angegeben"
+        },
+        "cannot_connect": {
+            "message": "Beim Verbinden mit iCloud ist ein Fehler aufgetreten: {error}"
+        },
+        "config_entry_not_found": {
+            "message": "Konfigurationseintrag für Konto nicht gefunden: {entry}"
+        },
+        "config_entry_not_loaded": {
+            "message": "Konfigurationseintrag nicht geladen"
+        },
+        "incomplete_media_source_identifier": {
+            "message": "Unvollständige Medienquellenkennung"
+        },
+        "invalid_media_source": {
+            "message": "Ungültige Medienquelle"
+        },
+        "invalid_view_type": {
+            "message": "Ungültiger Albumansichtstyp"
+        },
+        "no_device_found": {
+            "message": "Kein iCloud-Gerät gefunden"
+        },
+        "photo_not_found": {
+            "message": "Foto nicht gefunden"
+        },
+        "unknown_media_item": {
+            "message": "Unbekanntes Medienelement"
+        },
+        "unsupported_media_type": {
+            "message": "Nicht unterstützter Medientyp"
+        },
+        "verification_required": {
+            "message": "Schließe die iCloud-Bestätigung unter Einstellungen > Geräte & Dienste ab und versuche es erneut."
+        },
+        "device_session_changed": {
+            "message": "Die iCloud-Sitzung hat sich geändert. Warte, bis die Geräteliste aktualisiert ist, und versuche es erneut."
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "include_completed": "Erledigte Erinnerungen einblenden"
+                }
+            }
+        }
+    },
+    "services": {
+        "display_message": {
+            "description": "Zeigt eine Nachricht auf einem Apple-Gerät an.",
+            "fields": {
+                "account": {
+                    "description": "Benutzername/E-Mail-Adresse deines Apple Accounts.",
+                    "name": "Konto"
+                },
+                "device_name": {
+                    "description": "Der Name des Apple-Geräts, auf dem die Nachricht angezeigt werden soll.",
+                    "name": "Gerätename"
+                },
+                "message": {
+                    "description": "Der Inhalt deiner Nachricht.",
+                    "name": "Nachricht"
+                },
+                "sound": {
+                    "description": "Um beim Anzeigen der Nachricht einen Ton zu erzeugen.",
+                    "name": "Ton"
+                }
+            },
+            "name": "Nachricht anzeigen"
+        },
+        "lost_device": {
+            "description": "Versetzt ein Apple-Gerät in den Verloren-Zustand.",
+            "fields": {
+                "account": {
+                    "description": "Benutzername/E-Mail-Adresse deines Apple Accounts.",
+                    "name": "Konto"
+                },
+                "device_name": {
+                    "description": "Der Name des Apple-Geräts, das als verloren gekennzeichnet werden soll.",
+                    "name": "Gerätename"
+                },
+                "message": {
+                    "description": "Die Nachricht, die im Verloren-Modus angezeigt werden soll.",
+                    "name": "Nachricht"
+                },
+                "number": {
+                    "description": "Die Telefonnummer, die im Verloren-Modus angerufen werden soll. Muss die Landesvorwahl enthalten.",
+                    "name": "Rufnummer"
+                }
+            },
+            "name": "Gerät verloren"
+        },
+        "play_sound": {
+            "description": "Spielt den „Gerät verloren“-Ton auf einem Apple-Gerät ab.",
+            "fields": {
+                "account": {
+                    "description": "Benutzername/E-Mail-Adresse deines Apple Accounts.",
+                    "name": "Konto"
+                },
+                "device_name": {
+                    "description": "Der Name des Apple-Geräts, auf dem der Ton abgespielt werden soll.",
+                    "name": "Gerätename"
+                }
+            },
+            "name": "Ton abspielen"
+        },
+        "update": {
+            "description": "Fordert eine Zustandsaktualisierung aller mit einem Apple Account verknüpften Geräte an.",
+            "fields": {
+                "account": {
+                    "description": "Benutzername/E-Mail-Adresse deines Apple Accounts.",
+                    "name": "Konto"
+                }
+            },
+            "name": "Aktualisieren"
+        }
+    },
+    "issues": {
+        "session_fix_active": {
+            "title": "iCloud Session Fix vor dem nächsten Update entfernen",
+            "description": "Diese vorübergehende Version ersetzt Apple iCloud in Home Assistant {version}. Verschiebe vor dem Update nur den Ordner `custom_components/icloud` aus `custom_components` heraus und starte Home Assistant neu. Behalte deine iCloud-Einträge."
+        },
+        "session_fix_unsupported": {
+            "title": "iCloud Session Fix ist nicht kompatibel",
+            "description": "Die Anmeldung ist in Home Assistant {version} pausiert. Verschiebe den Ordner `custom_components/icloud` aus `custom_components` heraus. Behalte die iCloud-Einträge und starte Home Assistant neu."
+        }
+    }
+}

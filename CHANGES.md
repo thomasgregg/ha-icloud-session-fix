@@ -1,0 +1,50 @@
+# Changes from Home Assistant Core
+
+The baseline is [Apple iCloud in Core 2026.12.4](https://github.com/home-assistant/core/tree/2026.12.4/homeassistant/components/icloud). The component retains the `icloud` domain, config-entry version, platform names, device identifiers, tracker unique IDs and `pyicloud==2026.11.1` dependency. It uses Home Assistant's config flow, verification forms, translated strings and Repairs.
+
+## Upstream work
+
+| Area | Behaviour | Source |
+| --- | --- | --- |
+| Explicit account lock | Skip the extra session recovery attempt when Apple reports a lock. | [Core #199968](https://github.com/home-assistant/core/pull/199968) |
+| Idle Find My sessions | One Home Assistant timer schedules passive refreshes every five minutes between longer location polls. These requests use `locate=False`. They add network activity without requesting additional location fixes. | [Core #200194](https://github.com/home-assistant/core/pull/200194) |
+| Sign-in initialization | In a manual sign-in, retry initialization once for HTTP 400 with a zero iteration count and the single service error `-900007`. Respect `Retry-After`. The retry adds no password submission or code validation. | [pyicloud #643](https://github.com/timlaing/pyicloud/pull/643) |
+| Verification | Keep a current trusted-device challenge, distinguish SMS from device codes and avoid submitting a password when opening the form. | [Config flow](custom_components/icloud/config_flow.py) |
+| Recovery | Offer separate session storage per affected account and stop automatic sign-in while recovery is pending. | [Recovery](custom_components/icloud/recovery.py) |
+
+The manual sign-in adapter subclasses the pinned library locally. It temporarily reuses the successful sign-in page response on that one client to preserve the continuation header. It does not patch other integrations or install a fork of the library. It relies on a private pyicloud method, which is one reason the supported versions are exact.
+
+The beta uses the [Core session refresh work at 75d0510](https://github.com/home-assistant/core/pull/200194/commits/75d0510e5b546ffe10fa73831872c9c9e5abce85) with adaptations to the December release. The released calendar, reminders, storage sensors and media platforms stay in place. New messages are provided in English and German with Home Assistant's usual translation fallback.
+
+## Compatibility
+
+This package replaces the entire integration while installed. It can therefore mask later upstream fixes. The version check raises a Repairs warning on the supported release and refuses setup on other releases when the component can load. A future Core or dependency change could prevent the component from loading at all. Remove it before any Core update.
+
+## Storage and cleanup
+
+By default pyicloud continues to use the normal iCloud session directory. Opting in uses a separate directory called `icloud_session_fix_<entry_id>` and a private readiness marker called `icloud_session_fix_<entry_id>_status` in Home Assistant's storage directory. The marker contains only a confirmation flag. The directory can contain sensitive Apple session data. Keep it private, including in backups.
+
+Deleting an opted-in account through Home Assistant while this code is running removes that account's recovery files. Do not delete an account to uninstall the workaround. Manual removal of the override leaves the recovery files unused. If you want to retire them after verifying rollback, make a backup, stop Home Assistant and move only the two matching recovery items to secure storage outside the configuration folder. Leave the original `icloud` folder and Home Assistant registries alone.
+
+## Verification
+
+Use Python 3.14 in a clean environment with the pinned test dependencies.
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-test.txt
+ruff check .
+ruff format --check .
+python -m pytest -q
+python scripts/build.py
+python scripts/roundtrip.py
+```
+
+The tests use simulated Apple responses. The round-trip check starts three separate test processes, loads the built-in integration, installs the ZIP for a simulated sign-in with verification, then removes it and loads the built-in integration again. The same saved entity and device registries pass between processes. The test checks a renamed phone tracker and its links to the device and account. This is not a live Apple or production upgrade test.
+
+The [build script](scripts/build.py) packages runtime files and translations, checks for private development markers and writes a SHA-256 checksum. It excludes tests, local settings, logs and session data.
+
+## Attribution
+
+Home Assistant Core and its integration tests are distributed under the [Apache License 2.0](LICENSE). See the [component notice](custom_components/icloud/NOTICE.md) for attribution and modifications. This is an independent project with no affiliation with Apple or endorsement from Home Assistant.

@@ -1,0 +1,51 @@
+# iCloud Session Fix
+
+Temporary sign-in and Find My session fixes for the **built-in Apple iCloud integration** in Home Assistant Core **2026.12.4**.
+
+[Download the beta](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-beta.1/icloud-session-fix.zip) · [Release notes and checksum](https://github.com/thomasgregg/ha-icloud-session-fix/releases/tag/v0.1.0-beta.1) · [Removal](#removal) · [Changes from Core](CHANGES.md)
+
+> [!IMPORTANT]
+> This independent beta takes the place of the built-in integration for **all** Apple iCloud accounts on the installation. It has access to the same credentials, sessions and device data. Remove it before updating Home Assistant. If iCloud already works for you, stay with the built-in integration.
+
+## When it may help
+
+- Apple declines the start of sign-in with `-900007`.
+- Home Assistant asks you to sign in repeatedly after Find My sits idle.
+- You already have a verification code on a trusted device, but Home Assistant loses the challenge.
+- A saved session keeps failing and you want to try signing in separately for one account.
+
+This cannot unlock an Apple Account, prevent every lockout or guarantee that Apple will accept a session. If Apple reports a lock, stop and [restore access with Apple](https://support.apple.com/en-us/102640) first. If Apple asks you to accept new terms, complete that on [iCloud.com](https://www.icloud.com/) first.
+
+## Installation
+
+1. Confirm that your **Core** version is exactly **2026.12.4**. Make a backup and check that you can access the configuration folder even if Home Assistant cannot start.
+2. Check for an existing `custom_components/icloud` folder. If it exists, stop. Do not mix this package with another override.
+3. Download **icloud-session-fix.zip** from the release. Extract it locally. Copy the enclosed `icloud` folder into your Home Assistant configuration directory under `custom_components`. The resulting path should be `custom_components/icloud/manifest.json`.
+4. Restart Home Assistant. Under **Settings → Devices & services → Apple iCloud**, keep the existing accounts. You do not need to add them again. A notice in **Settings → System → Repairs** reminds you to remove the override before upgrading.
+5. Check the existing trackers and their assignments under **People**. Allow time for the first location update before relying on presence automations.
+
+Use the release ZIP for manual installation. Marketplace can block uninstall while iCloud entries exist. Choosing **Delete and uninstall** would remove the setups you want to keep. See [Home Assistant’s Marketplace documentation](https://www.home-assistant.io/integrations/marketplace/#uninstalling-a-repository).
+
+## Signing in again
+
+Follow Home Assistant's usual reauthentication prompt. If it opens directly on the verification step, use the code Apple already sent. Select the corresponding delivery method for a trusted device or SMS.
+
+If the saved session is causing problems, select **Use a separate session for this account** on the reauthentication password form. It is off by default. Opening the form does not submit the stored password. Selecting the option and submitting a nonempty password starts recovery for that account alone.
+
+The original session files stay in place. If you interrupt recovery, automatic sign-in for that account stays paused until you finish. Reopen the reauthentication prompt or reload the entry to resume. Successful sign-in updates the existing account and uses the separate session while this override is installed. Other accounts keep their existing storage.
+
+Stop if Apple reports a lock, rejects the second initialization, or repeatedly asks for new codes. Avoid repeated manual attempts. Never share passwords, verification codes, cookies or session files in an issue.
+
+## Removal
+
+1. Move **only** the `icloud` folder provided by this project completely outside `custom_components`. Renaming it inside the same directory is insufficient.
+2. Restart Home Assistant. Keep your Apple iCloud accounts in **Devices & services**. Do not delete the entries or the built-in iCloud storage.
+3. Check that the temporary Repairs notice is gone and the original trackers are present. Complete native reauthentication if requested. You can now update Core.
+
+Removal restores the bundled code. It cannot undo changes Apple made to a session or reverse a password update. The built-in integration does not use this project's separate session files. If you opted in, see [storage and cleanup](CHANGES.md#storage-and-cleanup).
+
+## Status
+
+This is a temporary community backport. The plan is to retire it once the corresponding fixes ship in Home Assistant and pyicloud. Check the [upstream work](CHANGES.md#upstream-work) before installing a newer version.
+
+For limitations, compatibility, attribution and reproducible offline tests, see [CHANGES.md](CHANGES.md). Report issues [here](https://github.com/thomasgregg/ha-icloud-session-fix/issues) with your Core version, beta version and a redacted description. Please reproduce problems with the built-in version before reporting them to Home Assistant.

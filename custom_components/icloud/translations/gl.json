@@ -1,0 +1,260 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "A conta xa est\u00e1 configurada",
+            "no_device": "Ning\u00fan dos teus dispositivos ten activado \"Buscar\"",
+            "reauth_successful": "A reautenticaci\u00f3n realizouse correctamente"
+        },
+        "error": {
+            "accept_terms_failed": "Erro ao aceptar as condici\u00f3ns do servizo actualizadas",
+            "cannot_connect": "Non se puido conectar",
+            "invalid_auth": "Autenticaci\u00f3n non v\u00e1lida",
+            "send_verification_code": "Erro ao enviar o c\u00f3digo de verificaci\u00f3n",
+            "unknown": "Erro inesperado",
+            "validate_verification_code": "Erro ao verificar o teu c\u00f3digo de verificaci\u00f3n; t\u00e9ntao de novo"
+        },
+        "initiate_flow": {
+            "user": "Engadir conta"
+        },
+        "step": {
+            "accept_terms": {
+                "description": "Apple actualizou as condici\u00f3ns do servizo da t\u00faa conta de Apple e o acceso a iCloud permanecer\u00e1 bloqueado ata que as aceptes. Env\u00eda para aceptar as condici\u00f3ns actualizadas e continuar; as condici\u00f3ns actuais est\u00e1n publicadas en {terms_url}",
+                "title": "Aceptar as condici\u00f3ns do servizo actualizadas"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "password": "Contrasinal principal (MFA)",
+                    "username": "Correo electr\u00f3nico"
+                },
+                "description": "O contrasinal que introduciches antes para {username} xa non funciona. Actualiza o teu contrasinal para seguir usando a integraci\u00f3n iCloud.",
+                "title": "A autenticaci\u00f3n de iCloud caducou para {name}"
+            },
+            "trusted_device": {
+                "data": {
+                    "trusted_device": "Dispositivo de confianza"
+                },
+                "description": "Selecciona o teu dispositivo de confianza",
+                "title": "Dispositivo de confianza de iCloud"
+            },
+            "user": {
+                "data": {
+                    "include_completed": "Inclu\u00edr os recordatorios completados",
+                    "password": "Contrasinal principal (MFA)",
+                    "username": "Correo electr\u00f3nico",
+                    "with_family": "Coa familia"
+                },
+                "description": "Introduce as t\u00faas credenciais",
+                "title": "Credenciais de iCloud"
+            },
+            "verification_code": {
+                "data": {
+                    "request_new_code": "Solicitar un novo c\u00f3digo de verificaci\u00f3n",
+                    "verification_code": "C\u00f3digo de verificaci\u00f3n"
+                },
+                "title": "C\u00f3digo da conta de Apple"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "activation_lock": {
+                "name": "Bloqueo de activaci\u00f3n"
+            },
+            "locating": {
+                "name": "Localizando"
+            },
+            "location_accurate": {
+                "name": "Localizaci\u00f3n precisa"
+            },
+            "location_current": {
+                "name": "Localizaci\u00f3n actual"
+            },
+            "location_services": {
+                "name": "Servizos de localizaci\u00f3n"
+            },
+            "lost_mode": {
+                "name": "Modo perdido"
+            },
+            "low_power_mode": {
+                "name": "Modo de baixo consumo"
+            },
+            "online": {
+                "name": "En li\u00f1a"
+            },
+            "remote_lock": {
+                "name": "Bloqueo remoto"
+            },
+            "wipe_in_progress": {
+                "name": "Borrado en curso"
+            }
+        },
+        "button": {
+            "play_sound": {
+                "name": "Reproducir son"
+            }
+        },
+        "sensor": {
+            "altitude": {
+                "name": "Altitude"
+            },
+            "battery_status": {
+                "name": "Estado da bater\u00eda",
+                "state": {
+                    "charging": "Cargando",
+                    "full": "Completo",
+                    "not_charging": "Sen cargar"
+                }
+            },
+            "device_status": {
+                "name": "Estado",
+                "state": {
+                    "error": "Erro",
+                    "offline": "F\u00f3ra de li\u00f1a",
+                    "online": "En li\u00f1a",
+                    "pending": "Pendente",
+                    "unregistered": "Non rexistrado"
+                }
+            },
+            "floor_level": {
+                "name": "Andar"
+            },
+            "last_location": {
+                "name": "\u00daltima localizaci\u00f3n"
+            },
+            "last_locked": {
+                "name": "\u00daltimo bloqueo"
+            },
+            "last_lost": {
+                "name": "\u00daltima perda"
+            },
+            "last_wiped": {
+                "name": "\u00daltimo borrado"
+            },
+            "location_accuracy": {
+                "name": "Precisi\u00f3n da localizaci\u00f3n"
+            },
+            "location_type": {
+                "name": "Tipo de localizaci\u00f3n",
+                "state": {
+                    "cellular": "Rede m\u00f3bil",
+                    "gps": "GPS",
+                    "wifi": "Wifi"
+                }
+            },
+            "owner": {
+                "name": "Propietario"
+            }
+        }
+    },
+    "exceptions": {
+        "account_not_initialized": {
+            "message": "Conta non inicializada: {entry}"
+        },
+        "album_not_found": {
+            "message": "Non se atopou o \u00e1lbum"
+        },
+        "album_type_not_specified": {
+            "message": "Non se indicou o tipo de \u00e1lbum"
+        },
+        "cannot_connect": {
+            "message": "Produciuse un erro ao conectar con iCloud: {error}"
+        },
+        "config_entry_not_found": {
+            "message": "Non se atopou a entrada de configuraci\u00f3n para a conta: {entry}"
+        },
+        "config_entry_not_loaded": {
+            "message": "Entrada de configuraci\u00f3n non cargada"
+        },
+        "incomplete_media_source_identifier": {
+            "message": "Identificador de orixe multimedia incompleto"
+        },
+        "invalid_media_source": {
+            "message": "Orixe multimedia non v\u00e1lida"
+        },
+        "invalid_view_type": {
+            "message": "Tipo de vista de \u00e1lbum non v\u00e1lido"
+        },
+        "no_device_found": {
+            "message": "Non se atopou ning\u00fan dispositivo iCloud"
+        },
+        "photo_not_found": {
+            "message": "Non se atopou a foto"
+        },
+        "unknown_media_item": {
+            "message": "Elemento multimedia desco\u00f1ecido"
+        },
+        "unsupported_media_type": {
+            "message": "Tipo de contido multimedia non compatible"
+        }
+    },
+    "services": {
+        "display_message": {
+            "description": "Amosa unha mensaxe nun dispositivo Apple.",
+            "fields": {
+                "account": {
+                    "description": "O nome de usuario/correo electr\u00f3nico da t\u00faa conta de Apple.",
+                    "name": "Conta"
+                },
+                "device_name": {
+                    "description": "Nome do dispositivo Apple no que amosar a mensaxe.",
+                    "name": "Nome do dispositivo"
+                },
+                "message": {
+                    "description": "Contido da t\u00faa mensaxe.",
+                    "name": "Mensaxe"
+                },
+                "sound": {
+                    "description": "Para facer un son ao amosar a mensaxe.",
+                    "name": "Son"
+                }
+            },
+            "name": "Amosar unha mensaxe"
+        },
+        "lost_device": {
+            "description": "Pon un dispositivo Apple en estado de perdido.",
+            "fields": {
+                "account": {
+                    "description": "O nome de usuario/correo electr\u00f3nico da t\u00faa conta de Apple.",
+                    "name": "Conta"
+                },
+                "device_name": {
+                    "description": "Nome do dispositivo Apple que marcar como perdido.",
+                    "name": "Nome do dispositivo"
+                },
+                "message": {
+                    "description": "Mensaxe que amosar no modo perdido.",
+                    "name": "Mensaxe"
+                },
+                "number": {
+                    "description": "N\u00famero de tel\u00e9fono ao que chamar no modo perdido. Debe inclu\u00edr o prefixo do pa\u00eds.",
+                    "name": "N\u00famero"
+                }
+            },
+            "name": "Dispositivo perdido"
+        },
+        "play_sound": {
+            "description": "Reproduce o son de dispositivo perdido nun dispositivo Apple.",
+            "fields": {
+                "account": {
+                    "description": "O nome de usuario/correo electr\u00f3nico da t\u00faa conta de Apple.",
+                    "name": "Conta"
+                },
+                "device_name": {
+                    "description": "Nome do dispositivo Apple no que reproducir o son.",
+                    "name": "Nome do dispositivo"
+                }
+            },
+            "name": "Reproducir son"
+        },
+        "update": {
+            "description": "Solicita unha actualizaci\u00f3n do estado de todos os dispositivos vinculados a unha conta de Apple.",
+            "fields": {
+                "account": {
+                    "description": "O nome de usuario/correo electr\u00f3nico da t\u00faa conta de Apple.",
+                    "name": "Conta"
+                }
+            },
+            "name": "Actualizar"
+        }
+    }
+}

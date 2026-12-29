@@ -1,0 +1,105 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Kontua dagoeneko konfiguratuta dago",
+            "reauth_successful": "Berrautortzea arrakastatsua izan da"
+        },
+        "error": {
+            "cannot_connect": "Konexioak huts egin du",
+            "invalid_auth": "Autentifikazio baliogabea",
+            "send_verification_code": "Egiaztapen kodea bidaltzeak huts egin du",
+            "unknown": "Ustekabeko errorea",
+            "validate_verification_code": "Zure egiaztapen kodea egiaztatzeak huts egin du, saiatu berriro"
+        },
+        "initiate_flow": {
+            "user": "Kontua gehitu"
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "username": "Posta elektronikoa"
+                },
+                "title": "{name}-en ICloud autortza iraungi da"
+            },
+            "user": {
+                "data": {
+                    "username": "Posta elektronikoa"
+                }
+            },
+            "verification_code": {
+                "data": {
+                    "request_new_code": "Egiaztapen kode berria eskatu",
+                    "verification_code": "Egiaztapen kodea"
+                },
+                "title": "Apple kontuaren kodea"
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "battery_status": {
+                "name": "Bateriaren egoera"
+            }
+        }
+    },
+    "exceptions": {
+        "album_not_found": {
+            "message": "Ez da albuma aurkitu"
+        },
+        "photo_not_found": {
+            "message": "Ez da argazkia aurkitu"
+        }
+    },
+    "services": {
+        "display_message": {
+            "fields": {
+                "account": {
+                    "name": "Kontua"
+                },
+                "device_name": {
+                    "name": "Gailuaren izena"
+                },
+                "message": {
+                    "name": "Mezua"
+                },
+                "sound": {
+                    "name": "Soinua"
+                }
+            }
+        },
+        "lost_device": {
+            "fields": {
+                "account": {
+                    "name": "Kontua"
+                },
+                "device_name": {
+                    "name": "Gailuaren izena"
+                },
+                "message": {
+                    "name": "Mezua"
+                },
+                "number": {
+                    "name": "Zenbakia"
+                }
+            }
+        },
+        "play_sound": {
+            "fields": {
+                "account": {
+                    "name": "Kontua"
+                },
+                "device_name": {
+                    "name": "Gailuaren izena"
+                }
+            }
+        },
+        "update": {
+            "fields": {
+                "account": {
+                    "name": "Kontua"
+                }
+            },
+            "name": "Eguneratu"
+        }
+    }
+}

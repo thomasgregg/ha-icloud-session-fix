@@ -1,0 +1,270 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Kontoen er allerede konfigureret",
+            "no_device": "\u00bbFind\u00ab er ikke sl\u00e5et til p\u00e5 nogen af dine enheder",
+            "reauth_successful": "Genautentificering lykkedes"
+        },
+        "error": {
+            "accept_terms_failed": "Kunne ikke acceptere de opdaterede servicevilk\u00e5r",
+            "cannot_connect": "Forbindelse mislykkedes",
+            "invalid_auth": "Ugyldig godkendelse",
+            "send_verification_code": "Bekr\u00e6ftelseskoden kunne ikke sendes",
+            "unknown": "Uventet fejl",
+            "validate_verification_code": "Kunne ikke kontrollere bekr\u00e6ftelseskoden. Pr\u00f8v igen."
+        },
+        "initiate_flow": {
+            "user": "Tilf\u00f8j konto"
+        },
+        "step": {
+            "accept_terms": {
+                "description": "Apple har opdateret servicevilk\u00e5rene for din Apple-konto. Adgangen til iCloud er blokeret, indtil du har accepteret dem. V\u00e6lg \u00bbIndsend\u00ab for at acceptere de opdaterede vilk\u00e5r og forts\u00e6tte. Du kan l\u00e6se de g\u00e6ldende vilk\u00e5r p\u00e5 {terms_url}",
+                "title": "Accept\u00e9r de opdaterede servicevilk\u00e5r"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "password": "Hovedadgangskode (MFA)",
+                    "username": "Email"
+                },
+                "description": "Den adgangskode, du tidligere har angivet til {username}, virker ikke l\u00e6ngere. Opdat\u00e9r din adgangskode for at kunne forts\u00e6tte med at bruge iCloud-integrationen.",
+                "title": "iCloud-godkendelsen er udl\u00f8bet for {name}"
+            },
+            "trusted_device": {
+                "data": {
+                    "trusted_device": "Godkendt enhed"
+                },
+                "description": "V\u00e6lg din godkendte enhed",
+                "title": "Godkendt iCloud-enhed"
+            },
+            "user": {
+                "data": {
+                    "include_completed": "Inklud\u00e9r fuldf\u00f8rte p\u00e5mindelser",
+                    "password": "Hovedadgangskode (MFA)",
+                    "username": "Email",
+                    "with_family": "Medtag familiens enheder"
+                },
+                "description": "Indtast dine loginoplysninger",
+                "title": "Loginoplysninger til iCloud"
+            },
+            "verification_code": {
+                "data": {
+                    "request_new_code": "Anmod om en ny bekr\u00e6ftelseskode",
+                    "verification_code": "Bekr\u00e6ftelseskode"
+                },
+                "description": "Indtast din bekr\u00e6ftelseskode. Lad \u00bbKoden blev vist p\u00e5 en Apple-enhed\u00ab v\u00e6re sl\u00e5et til, hvis koden blev vist p\u00e5 en iPhone, iPad eller Mac, efter at du valgte \u00bbTillad\u00ab. Sl\u00e5 indstillingen fra, hvis du fik koden i en SMS. Lad \u00bbAnmod om en ny bekr\u00e6ftelseskode\u00ab v\u00e6re sl\u00e5et fra, n\u00e5r du indsender koden.",
+                "title": "Bekr\u00e6ftelseskode til Apple-kontoen"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "activation_lock": {
+                "name": "Aktiveringsl\u00e5s"
+            },
+            "locating": {
+                "name": "Positionsbestemmelse"
+            },
+            "location_accurate": {
+                "name": "Kontrol af positionens n\u00f8jagtighed"
+            },
+            "location_current": {
+                "name": "Kontrol af positionens alder"
+            },
+            "location_services": {
+                "name": "Lokalitetstjenester"
+            },
+            "lost_mode": {
+                "name": "Tilstanden Mistet"
+            },
+            "low_power_mode": {
+                "name": "Energibesparende funktion"
+            },
+            "online": {
+                "name": "Onlinestatus"
+            },
+            "remote_lock": {
+                "name": "Afventende fjernl\u00e5sning"
+            },
+            "wipe_in_progress": {
+                "name": "Sletning af enhedsdata"
+            }
+        },
+        "button": {
+            "play_sound": {
+                "name": "Afspil lyd"
+            }
+        },
+        "sensor": {
+            "altitude": {
+                "name": "H\u00f8jde"
+            },
+            "battery_status": {
+                "name": "Batteristatus",
+                "state": {
+                    "charging": "Oplader",
+                    "full": "Fuldt opladet",
+                    "not_charging": "Oplader ikke"
+                }
+            },
+            "device_status": {
+                "name": "Status",
+                "state": {
+                    "error": "Fejl",
+                    "offline": "Offline",
+                    "online": "Online",
+                    "pending": "Afventer",
+                    "unregistered": "Ikke registreret"
+                }
+            },
+            "floor_level": {
+                "name": "Etage"
+            },
+            "last_location": {
+                "name": "Seneste positionsbestemmelse"
+            },
+            "last_locked": {
+                "name": "Sidst l\u00e5st"
+            },
+            "last_lost": {
+                "name": "Sidst markeret som mistet"
+            },
+            "last_wiped": {
+                "name": "Seneste sletning af enhedsdata"
+            },
+            "location_accuracy": {
+                "name": "Positionens n\u00f8jagtighed"
+            },
+            "location_type": {
+                "name": "Metode til positionsbestemmelse",
+                "state": {
+                    "cellular": "Mobilnetv\u00e6rk",
+                    "gps": "GPS",
+                    "wifi": "WiFi"
+                }
+            },
+            "owner": {
+                "name": "Ejer"
+            }
+        }
+    },
+    "exceptions": {
+        "account_not_initialized": {
+            "message": "Kontoen er ikke initialiseret: {entry}"
+        },
+        "album_not_found": {
+            "message": "Album ikke fundet"
+        },
+        "album_type_not_specified": {
+            "message": "Albumtype ikke angivet"
+        },
+        "cannot_connect": {
+            "message": "Kunne ikke oprette forbindelse til iCloud: {error}"
+        },
+        "config_entry_not_found": {
+            "message": "Fandt intet konfigurationsemne for kontoen {entry}"
+        },
+        "config_entry_not_loaded": {
+            "message": "Konfigurationsemnet er ikke indl\u00e6st"
+        },
+        "incomplete_media_source_identifier": {
+            "message": "Ufuldst\u00e6ndigt ID for mediekilden"
+        },
+        "invalid_media_source": {
+            "message": "Ugyldig mediekilde"
+        },
+        "invalid_view_type": {
+            "message": "Ugyldig visningstype for albummet"
+        },
+        "no_device_found": {
+            "message": "Ingen iCloud-enhed fundet"
+        },
+        "photo_not_found": {
+            "message": "Foto ikke fundet"
+        },
+        "unknown_media_item": {
+            "message": "Ukendt medieelement"
+        },
+        "unsupported_media_type": {
+            "message": "Medietypen underst\u00f8ttes ikke"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "include_completed": "Inklud\u00e9r fuldf\u00f8rte p\u00e5mindelser"
+                }
+            }
+        }
+    },
+    "services": {
+        "display_message": {
+            "description": "Viser en besked p\u00e5 en Apple-enhed.",
+            "fields": {
+                "account": {
+                    "description": "Brugernavnet eller email-adressen til din Apple-konto.",
+                    "name": "Konto"
+                },
+                "device_name": {
+                    "description": "Navnet p\u00e5 den Apple-enhed, hvor beskeden skal vises.",
+                    "name": "Enhedsnavn"
+                },
+                "message": {
+                    "description": "Indholdet af din besked.",
+                    "name": "Besked"
+                },
+                "sound": {
+                    "description": "Afspil en lyd, n\u00e5r beskeden vises.",
+                    "name": "Lyd"
+                }
+            },
+            "name": "Vis besked"
+        },
+        "lost_device": {
+            "description": "S\u00e6tter en Apple-enhed i tilstanden \u00bbMistet\u00ab.",
+            "fields": {
+                "account": {
+                    "description": "Brugernavnet eller email-adressen til din Apple-konto.",
+                    "name": "Konto"
+                },
+                "device_name": {
+                    "description": "Navnet p\u00e5 den Apple-enhed, der skal markeres som \u00bbMistet\u00ab.",
+                    "name": "Enhedsnavn"
+                },
+                "message": {
+                    "description": "Den besked, der skal vises i tilstanden \u00bbMistet\u00ab.",
+                    "name": "Besked"
+                },
+                "number": {
+                    "description": "Telefonnummeret, man kan ringe til i tilstanden \u00bbMistet\u00ab. Husk landekoden.",
+                    "name": "Telefonnummer"
+                }
+            },
+            "name": "Mark\u00e9r enhed som mistet"
+        },
+        "play_sound": {
+            "description": "Afspiller lyden \u00bbMistet enhed\u00ab p\u00e5 en Apple-enhed.",
+            "fields": {
+                "account": {
+                    "description": "Brugernavnet eller email-adressen til din Apple-konto.",
+                    "name": "Konto"
+                },
+                "device_name": {
+                    "description": "Navnet p\u00e5 den Apple-enhed, der skal afspille lyden.",
+                    "name": "Enhedsnavn"
+                }
+            },
+            "name": "Afspil lyd"
+        },
+        "update": {
+            "description": "Anmoder om en opdatering af tilstanden for alle enheder, der er knyttet til en Apple-konto.",
+            "fields": {
+                "account": {
+                    "description": "Brugernavnet eller email-adressen til din Apple-konto.",
+                    "name": "Konto"
+                }
+            },
+            "name": "Opdat\u00e9r"
+        }
+    }
+}

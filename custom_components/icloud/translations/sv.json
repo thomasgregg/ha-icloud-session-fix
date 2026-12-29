@@ -1,0 +1,270 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Kontot \u00e4r redan konfigurerat",
+            "no_device": "Hitta \u00e4r inte aktiverat p\u00e5 n\u00e5gon av dina enheter",
+            "reauth_successful": "\u00c5terautentisering lyckades"
+        },
+        "error": {
+            "accept_terms_failed": "Det gick inte att godk\u00e4nna de uppdaterade anv\u00e4ndarvillkoren.",
+            "cannot_connect": "Det gick inte att ansluta",
+            "invalid_auth": "Ogiltig autentisering",
+            "send_verification_code": "Det gick inte att skicka verifieringskoden",
+            "unknown": "Ov\u00e4ntat fel",
+            "validate_verification_code": "Det gick inte att verifiera koden. F\u00f6rs\u00f6k igen."
+        },
+        "initiate_flow": {
+            "user": "L\u00e4gg till konto"
+        },
+        "step": {
+            "accept_terms": {
+                "description": "Apple har uppdaterat anv\u00e4ndarvillkoren f\u00f6r ditt Apple-konto. \u00c5tkomsten till iCloud f\u00f6rblir blockerad tills du har godk\u00e4nt dem. V\u00e4lj Bekr\u00e4fta f\u00f6r att godk\u00e4nna de uppdaterade villkoren och forts\u00e4tta. De aktuella villkoren finns p\u00e5 {terms_url}",
+                "title": "Godk\u00e4nn uppdaterade anv\u00e4ndarvillkor"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "password": "Huvudl\u00f6senord (MFA)",
+                    "username": "E-post"
+                },
+                "description": "L\u00f6senordet du angav tidigare f\u00f6r {username} fungerar inte l\u00e4ngre. Uppdatera det f\u00f6r att forts\u00e4tta anv\u00e4nda iCloud-integrationen.",
+                "title": "Autentiseringen f\u00f6r iCloud och {name} har upph\u00f6rt att g\u00e4lla"
+            },
+            "trusted_device": {
+                "data": {
+                    "trusted_device": "Betrodd enhet"
+                },
+                "description": "V\u00e4lj din betrodda enhet",
+                "title": "Betrodd iCloud-enhet"
+            },
+            "user": {
+                "data": {
+                    "include_completed": "Inkludera slutf\u00f6rda p\u00e5minnelser",
+                    "password": "Huvudl\u00f6senord (MFA)",
+                    "username": "E-post",
+                    "with_family": "Med familj"
+                },
+                "description": "Ange dina autentiseringsuppgifter",
+                "title": "iCloud-autentiseringsuppgifter"
+            },
+            "verification_code": {
+                "data": {
+                    "request_new_code": "Beg\u00e4r en ny verifieringskod",
+                    "verification_code": "Verifieringskod"
+                },
+                "description": "Ange verifieringskoden. L\u00e5t **Koden visades p\u00e5 en Apple-enhet** vara aktiverat om koden visades p\u00e5 en iPhone, iPad eller Mac n\u00e4r du valde Till\u00e5t. St\u00e4ng av alternativet om du fick koden via sms. L\u00e5t **Beg\u00e4r en ny verifieringskod** vara avst\u00e4ngt n\u00e4r du skickar in en kod.",
+                "title": "Apple-kontokod"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "activation_lock": {
+                "name": "Aktiveringsl\u00e5s"
+            },
+            "locating": {
+                "name": "Lokaliserar"
+            },
+            "location_accurate": {
+                "name": "Platsen \u00e4r exakt"
+            },
+            "location_current": {
+                "name": "Aktuell plats"
+            },
+            "location_services": {
+                "name": "Platstj\u00e4nster"
+            },
+            "lost_mode": {
+                "name": "F\u00f6rlorat l\u00e4ge"
+            },
+            "low_power_mode": {
+                "name": "Energisparl\u00e4ge"
+            },
+            "online": {
+                "name": "Ansluten"
+            },
+            "remote_lock": {
+                "name": "Fj\u00e4rrl\u00e5sning"
+            },
+            "wipe_in_progress": {
+                "name": "Radering p\u00e5g\u00e5r"
+            }
+        },
+        "button": {
+            "play_sound": {
+                "name": "Spela upp ljud"
+            }
+        },
+        "sensor": {
+            "altitude": {
+                "name": "H\u00f6jd"
+            },
+            "battery_status": {
+                "name": "Batteristatus",
+                "state": {
+                    "charging": "Laddar",
+                    "full": "Fulladdad",
+                    "not_charging": "Laddar inte"
+                }
+            },
+            "device_status": {
+                "name": "Status",
+                "state": {
+                    "error": "Fel",
+                    "offline": "Fr\u00e5nkopplad",
+                    "online": "Ansluten",
+                    "pending": "V\u00e4ntande",
+                    "unregistered": "Oregistrerad"
+                }
+            },
+            "floor_level": {
+                "name": "V\u00e5ning"
+            },
+            "last_location": {
+                "name": "Senast lokaliserad"
+            },
+            "last_locked": {
+                "name": "Senast l\u00e5st"
+            },
+            "last_lost": {
+                "name": "Senast markerad som borttappad"
+            },
+            "last_wiped": {
+                "name": "Senast raderad"
+            },
+            "location_accuracy": {
+                "name": "Platsnoggrannhet"
+            },
+            "location_type": {
+                "name": "Platstyp",
+                "state": {
+                    "cellular": "Mobiln\u00e4t",
+                    "gps": "GPS",
+                    "wifi": "Wi-Fi"
+                }
+            },
+            "owner": {
+                "name": "\u00c4gare"
+            }
+        }
+    },
+    "exceptions": {
+        "account_not_initialized": {
+            "message": "Kontot har inte initialiserats: {entry}"
+        },
+        "album_not_found": {
+            "message": "Album hittades inte"
+        },
+        "album_type_not_specified": {
+            "message": "Albumtypen har inte angetts"
+        },
+        "cannot_connect": {
+            "message": "Ett fel uppstod vid anslutning till iCloud: {error}"
+        },
+        "config_entry_not_found": {
+            "message": "Hittade ingen konfigurationspost f\u00f6r kontot {entry}"
+        },
+        "config_entry_not_loaded": {
+            "message": "Konfigurationsposten har inte l\u00e4sts in"
+        },
+        "incomplete_media_source_identifier": {
+            "message": "Ofullst\u00e4ndig identifierare f\u00f6r mediek\u00e4lla"
+        },
+        "invalid_media_source": {
+            "message": "Ogiltig mediek\u00e4lla"
+        },
+        "invalid_view_type": {
+            "message": "Ogiltig typ av albumvy"
+        },
+        "no_device_found": {
+            "message": "Ingen iCloud-enhet hittades"
+        },
+        "photo_not_found": {
+            "message": "Foto hittades inte"
+        },
+        "unknown_media_item": {
+            "message": "Ok\u00e4nt medieobjekt"
+        },
+        "unsupported_media_type": {
+            "message": "Medietyp st\u00f6ds inte"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "include_completed": "Inkludera slutf\u00f6rda p\u00e5minnelser"
+                }
+            }
+        }
+    },
+    "services": {
+        "display_message": {
+            "description": "Visar ett meddelande p\u00e5 en Apple-enhet.",
+            "fields": {
+                "account": {
+                    "description": "Ditt Apple-kontos anv\u00e4ndarnamn eller e-postadress.",
+                    "name": "Konto"
+                },
+                "device_name": {
+                    "description": "Namnet p\u00e5 den Apple-enhet som meddelandet ska visas p\u00e5.",
+                    "name": "Enhetens namn"
+                },
+                "message": {
+                    "description": "Inneh\u00e5llet i ditt meddelande.",
+                    "name": "Meddelande"
+                },
+                "sound": {
+                    "description": "Aktivera om enheten ska spela upp ett ljud n\u00e4r meddelandet visas.",
+                    "name": "Ljud"
+                }
+            },
+            "name": "Visa meddelande"
+        },
+        "lost_device": {
+            "description": "Markerar en Apple-enhet som borttappad.",
+            "fields": {
+                "account": {
+                    "description": "Ditt Apple-kontos anv\u00e4ndarnamn eller e-postadress.",
+                    "name": "Konto"
+                },
+                "device_name": {
+                    "description": "Namnet p\u00e5 Apple-enheten som ska markeras som borttappad.",
+                    "name": "Enhetens namn"
+                },
+                "message": {
+                    "description": "Meddelandet som ska visas i borttappat l\u00e4ge.",
+                    "name": "Meddelande"
+                },
+                "number": {
+                    "description": "Telefonnumret som ska ringas upp i borttappat l\u00e4ge. Ange landskod.",
+                    "name": "Telefonnummer"
+                }
+            },
+            "name": "Borttappad enhet"
+        },
+        "play_sound": {
+            "description": "Spelar upp ljudet f\u00f6r \u201dBorttappad enhet\u201d p\u00e5 en Apple-enhet.",
+            "fields": {
+                "account": {
+                    "description": "Ditt Apple-kontos anv\u00e4ndarnamn eller e-postadress.",
+                    "name": "Konto"
+                },
+                "device_name": {
+                    "description": "Namnet p\u00e5 den Apple-enhet som ljudet ska spelas upp p\u00e5.",
+                    "name": "Enhetens namn"
+                }
+            },
+            "name": "Spela upp ljud"
+        },
+        "update": {
+            "description": "Beg\u00e4r en tillst\u00e5ndsuppdatering f\u00f6r alla enheter som \u00e4r kopplade till ett Apple-konto.",
+            "fields": {
+                "account": {
+                    "description": "Ditt Apple-kontos anv\u00e4ndarnamn eller e-postadress.",
+                    "name": "Konto"
+                }
+            },
+            "name": "Uppdatera"
+        }
+    }
+}

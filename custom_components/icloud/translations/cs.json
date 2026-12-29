@@ -1,0 +1,270 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "\u00da\u010det je ji\u017e nastaven",
+            "no_device": "\u017d\u00e1dn\u00e9 z va\u0161ich za\u0159\u00edzen\u00ed nem\u00e1 aktivovanou funkci \"Naj\u00edt\"",
+            "reauth_successful": "Op\u011btovn\u00e9 ov\u011b\u0159en\u00ed bylo \u00fasp\u011b\u0161n\u00e9"
+        },
+        "error": {
+            "accept_terms_failed": "Nepoda\u0159ilo se p\u0159ijmout aktualizovan\u00e9 podm\u00ednky slu\u017eby",
+            "cannot_connect": "Nepoda\u0159ilo se p\u0159ipojit",
+            "invalid_auth": "Neplatn\u00e9 ov\u011b\u0159en\u00ed",
+            "send_verification_code": "Odesl\u00e1n\u00ed ov\u011b\u0159ovac\u00edho k\u00f3du se nezda\u0159ilo",
+            "unknown": "Neo\u010dek\u00e1van\u00e1 chyba",
+            "validate_verification_code": "Nepoda\u0159ilo se ov\u011b\u0159it v\u00e1\u0161 ov\u011b\u0159ovac\u00ed k\u00f3d, vyberte d\u016fv\u011bryhodn\u00e9 za\u0159\u00edzen\u00ed a spus\u0165te ov\u011b\u0159en\u00ed znovu"
+        },
+        "initiate_flow": {
+            "user": "P\u0159idat \u00fa\u010det"
+        },
+        "step": {
+            "accept_terms": {
+                "description": "Apple aktualizovala podm\u00ednky slu\u017eby pro v\u00e1\u0161 \u00fa\u010det Apple a p\u0159\u00edstup k iCloudu z\u016fstane blokov\u00e1n, dokud je nep\u0159ijmete. Ode\u0161lete souhlas s aktualizovan\u00fdmi podm\u00ednkami a pokra\u010dujte; aktu\u00e1ln\u00ed podm\u00ednky jsou zve\u0159ejn\u011bny na adrese {terms_url}.",
+                "title": "P\u0159ijmout aktualizovan\u00e9 podm\u00ednky slu\u017eby"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "password": "Hlavn\u00ed heslo (MFA)",
+                    "username": "E-mail"
+                },
+                "description": "Va\u0161e d\u0159\u00edve zadan\u00e9 heslo pro {username} ji\u017e nefunguje. Aktualizujte si heslo, abyste mohli i nad\u00e1le pou\u017e\u00edvat integraci s iCloudem.",
+                "title": "Vypr\u0161ela platnost ov\u011b\u0159en\u00ed iCloud pro {name}"
+            },
+            "trusted_device": {
+                "data": {
+                    "trusted_device": "D\u016fv\u011bryhodn\u00e9 za\u0159\u00edzen\u00ed"
+                },
+                "description": "Vyberte va\u0161e d\u016fv\u011bryhodn\u00e9 za\u0159\u00edzen\u00ed",
+                "title": "D\u016fv\u011bryhodn\u00e9 za\u0159\u00edzen\u00ed iCloud"
+            },
+            "user": {
+                "data": {
+                    "include_completed": "Zahrnout dokon\u010den\u00e1 p\u0159ipomenut\u00ed",
+                    "password": "Hlavn\u00ed heslo (MFA)",
+                    "username": "E-mail",
+                    "with_family": "S rodinou"
+                },
+                "description": "Zadejte va\u0161e p\u0159ihla\u0161ovac\u00ed \u00fadaje",
+                "title": "P\u0159ihla\u0161ovac\u00ed \u00fadaje k iCloudu"
+            },
+            "verification_code": {
+                "data": {
+                    "request_new_code": "Po\u017e\u00e1dejte o nov\u00fd ov\u011b\u0159ovac\u00ed k\u00f3d",
+                    "verification_code": "Ov\u011b\u0159ovac\u00ed k\u00f3d"
+                },
+                "description": "Zadejte ov\u011b\u0159ovac\u00ed k\u00f3d. Chcete-li pou\u017e\u00edt k\u00f3d zobrazen\u00fd na za\u0159\u00edzen\u00ed iPhone, iPad nebo Mac po v\u00fdb\u011bru mo\u017enosti \"Povolit\", nechte zapnutou volbu \"K\u00f3d se zobrazil na za\u0159\u00edzen\u00ed Apple\". V p\u0159\u00edpad\u011b k\u00f3du obdr\u017een\u00e9ho prost\u0159ednictv\u00edm SMS tuto volbu vypn\u011bte. P\u0159i zad\u00e1v\u00e1n\u00ed k\u00f3du nechte volbu \"Po\u017e\u00e1dat o nov\u00fd ov\u011b\u0159ovac\u00ed k\u00f3d\" vypnutou.",
+                "title": "Ov\u011b\u0159ovac\u00ed k\u00f3d od Apple"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "activation_lock": {
+                "name": "Z\u00e1mek aktivace"
+            },
+            "locating": {
+                "name": "Lokalizov\u00e1n\u00ed"
+            },
+            "location_accurate": {
+                "name": "P\u0159esn\u00e1 poloha"
+            },
+            "location_current": {
+                "name": "Aktu\u00e1ln\u00ed poloha"
+            },
+            "location_services": {
+                "name": "Slu\u017eby ur\u010dov\u00e1n\u00ed polohy"
+            },
+            "lost_mode": {
+                "name": "Re\u017eim ztr\u00e1ty"
+            },
+            "low_power_mode": {
+                "name": "Re\u017eim n\u00edzk\u00e9 spot\u0159eby"
+            },
+            "online": {
+                "name": "Online"
+            },
+            "remote_lock": {
+                "name": "Vzd\u00e1len\u00fd z\u00e1mek"
+            },
+            "wipe_in_progress": {
+                "name": "Prob\u00edh\u00e1 maz\u00e1n\u00ed"
+            }
+        },
+        "button": {
+            "play_sound": {
+                "name": "P\u0159ehr\u00e1t zvuk"
+            }
+        },
+        "sensor": {
+            "altitude": {
+                "name": "Nadmo\u0159sk\u00e1 v\u00fd\u0161ka"
+            },
+            "battery_status": {
+                "name": "Stav baterie",
+                "state": {
+                    "charging": "Nab\u00edjen\u00ed",
+                    "full": "Pln\u00e9",
+                    "not_charging": "Nenab\u00edj\u00ed se"
+                }
+            },
+            "device_status": {
+                "name": "Stav",
+                "state": {
+                    "error": "Chyba",
+                    "offline": "Offline",
+                    "online": "Online",
+                    "pending": "\u010cek\u00e1",
+                    "unregistered": "Neregistrov\u00e1no"
+                }
+            },
+            "floor_level": {
+                "name": "Patro"
+            },
+            "last_location": {
+                "name": "Naposledy zaznamen\u00e1no"
+            },
+            "last_locked": {
+                "name": "Naposledy uzam\u010deno"
+            },
+            "last_lost": {
+                "name": "Naposledy ztraceno"
+            },
+            "last_wiped": {
+                "name": "Naposledy vymaz\u00e1no"
+            },
+            "location_accuracy": {
+                "name": "P\u0159esnost polohy"
+            },
+            "location_type": {
+                "name": "Typ polohy",
+                "state": {
+                    "cellular": "Mobiln\u00ed",
+                    "gps": "GPS",
+                    "wifi": "Wi-Fi"
+                }
+            },
+            "owner": {
+                "name": "Vlastn\u00edk"
+            }
+        }
+    },
+    "exceptions": {
+        "account_not_initialized": {
+            "message": "\u00da\u010det nebyl inicializov\u00e1n: {entry}"
+        },
+        "album_not_found": {
+            "message": "Album nebylo nalezeno"
+        },
+        "album_type_not_specified": {
+            "message": "Typ alba nebyl zad\u00e1n"
+        },
+        "cannot_connect": {
+            "message": "P\u0159i p\u0159ipojov\u00e1n\u00ed k iCloudu do\u0161lo k chyb\u011b: {error}"
+        },
+        "config_entry_not_found": {
+            "message": "Polo\u017eka nastaven\u00ed nebyla nalezena pro \u00fa\u010det: {entry}"
+        },
+        "config_entry_not_loaded": {
+            "message": "Polo\u017eka nastaven\u00ed nebyla na\u010dtena"
+        },
+        "incomplete_media_source_identifier": {
+            "message": "Ne\u00fapln\u00fd identifik\u00e1tor zdroje m\u00e9di\u00ed"
+        },
+        "invalid_media_source": {
+            "message": "Neplatn\u00fd zdroj m\u00e9di\u00ed"
+        },
+        "invalid_view_type": {
+            "message": "Neplatn\u00fd typ zobrazen\u00ed alba"
+        },
+        "no_device_found": {
+            "message": "Nebylo nalezeno \u017e\u00e1dn\u00e9 za\u0159\u00edzen\u00ed iCloud"
+        },
+        "photo_not_found": {
+            "message": "Fotka nebyla nalezena"
+        },
+        "unknown_media_item": {
+            "message": "Nezn\u00e1m\u00e1 medi\u00e1ln\u00ed polo\u017eka"
+        },
+        "unsupported_media_type": {
+            "message": "Nepodporovan\u00fd typ m\u00e9dia"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "include_completed": "Zahrnout dokon\u010den\u00e1 p\u0159ipomenut\u00ed"
+                }
+            }
+        }
+    },
+    "services": {
+        "display_message": {
+            "description": "Zobraz\u00ed zpr\u00e1vu na za\u0159\u00edzen\u00ed Apple.",
+            "fields": {
+                "account": {
+                    "description": "U\u017eivatelsk\u00e9 jm\u00e9no/e-mail va\u0161eho \u00fa\u010dtu Apple.",
+                    "name": "\u00da\u010det"
+                },
+                "device_name": {
+                    "description": "N\u00e1zev za\u0159\u00edzen\u00ed Apple, na kter\u00e9m se m\u00e1 zpr\u00e1va zobrazit.",
+                    "name": "N\u00e1zev za\u0159\u00edzen\u00ed"
+                },
+                "message": {
+                    "description": "Obsah va\u0161\u00ed zpr\u00e1vy.",
+                    "name": "Zpr\u00e1va"
+                },
+                "sound": {
+                    "description": "Vyd\u00e1 zvuk p\u0159i zobrazen\u00ed zpr\u00e1vy.",
+                    "name": "Zvuk"
+                }
+            },
+            "name": "Zobrazit zpr\u00e1vu"
+        },
+        "lost_device": {
+            "description": "Ozna\u010d\u00ed za\u0159\u00edzen\u00ed Apple jako ztracen\u00e9.",
+            "fields": {
+                "account": {
+                    "description": "U\u017eivatelsk\u00e9 jm\u00e9no/e-mail va\u0161eho \u00fa\u010dtu Apple.",
+                    "name": "\u00da\u010det"
+                },
+                "device_name": {
+                    "description": "N\u00e1zev za\u0159\u00edzen\u00ed Apple, kter\u00e9 chcete ozna\u010dit jako ztracen\u00e9.",
+                    "name": "N\u00e1zev za\u0159\u00edzen\u00ed"
+                },
+                "message": {
+                    "description": "Zpr\u00e1va, kter\u00e1 se m\u00e1 zobrazit ve ztracen\u00e9m re\u017eimu.",
+                    "name": "Zpr\u00e1va"
+                },
+                "number": {
+                    "description": "Telefonn\u00ed \u010d\u00edslo, na kter\u00e9 se m\u00e1 volat v re\u017eimu ztr\u00e1ty. Mus\u00ed obsahovat p\u0159edvolbu zem\u011b.",
+                    "name": "\u010c\u00edslo"
+                }
+            },
+            "name": "Ztracen\u00e9 za\u0159\u00edzen\u00ed"
+        },
+        "play_sound": {
+            "description": "P\u0159ehraje zvuk ztracen\u00e9ho za\u0159\u00edzen\u00ed na za\u0159\u00edzen\u00ed Apple.",
+            "fields": {
+                "account": {
+                    "description": "U\u017eivatelsk\u00e9 jm\u00e9no/e-mail va\u0161eho \u00fa\u010dtu Apple.",
+                    "name": "\u00da\u010det"
+                },
+                "device_name": {
+                    "description": "N\u00e1zev za\u0159\u00edzen\u00ed Apple na kter\u00e9m se m\u00e1 p\u0159ehr\u00e1t zvuk.",
+                    "name": "N\u00e1zev za\u0159\u00edzen\u00ed"
+                }
+            },
+            "name": "P\u0159ehr\u00e1t zvuk"
+        },
+        "update": {
+            "description": "Po\u017e\u00e1d\u00e1 o aktualizaci stavu v\u0161ech za\u0159\u00edzen\u00ed propojen\u00fdch s \u00fa\u010dtem od Apple.",
+            "fields": {
+                "account": {
+                    "description": "U\u017eivatelsk\u00e9 jm\u00e9no/e-mail va\u0161eho \u00fa\u010dtu Apple.",
+                    "name": "\u00da\u010det"
+                }
+            },
+            "name": "Aktualizovat"
+        }
+    }
+}

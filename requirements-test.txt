@@ -1,0 +1,4 @@
+homeassistant==2026.12.4
+pyicloud==2026.11.1
+pytest-homeassistant==2026.12.4
+ruff==0.17.8

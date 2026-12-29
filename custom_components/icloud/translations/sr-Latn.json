@@ -1,0 +1,270 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Nalog je ve\u0107 pode\u0161en",
+            "no_device": "Nijedan ure\u0111aj nema aktiviranu opciju \u201eFind My\u201c",
+            "reauth_successful": "Ponovna autentifikacija je uspela"
+        },
+        "error": {
+            "accept_terms_failed": "Prihvatanje a\u017euriranih uslova kori\u0161\u0107enja nije uspelo",
+            "cannot_connect": "Povezivanje nije uspelo",
+            "invalid_auth": "Neva\u017ee\u0107a autentifikacija",
+            "send_verification_code": "Slanje verifikacionog koda nije uspelo",
+            "unknown": "Neo\u010dekivana gre\u0161ka",
+            "validate_verification_code": "Provera verifikacionog koda nije uspela, poku\u0161ajte ponovo"
+        },
+        "initiate_flow": {
+            "user": "Dodaj nalog"
+        },
+        "step": {
+            "accept_terms": {
+                "description": "Apple je a\u017eurirao uslove kori\u0161\u0107enja za Apple nalog, a pristup iCloud-u ostaje blokiran dok ih ne prihvatite. Potvrdite da biste prihvatili a\u017eurirane uslove i nastavili; trenutni uslovi su objavljeni na adresi {terms_url}",
+                "title": "Prihvatanje a\u017euriranih uslova kori\u0161\u0107enja"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "password": "Glavna lozinka (MFA)",
+                    "username": "E-po\u0161ta"
+                },
+                "description": "Lozinka koju ste prethodno uneli za {username} vi\u0161e ne va\u017ei. A\u017eurirajte lozinku da biste nastavili da koristite iCloud integraciju.",
+                "title": "iCloud autentifikacija je istekla za {name}"
+            },
+            "trusted_device": {
+                "data": {
+                    "trusted_device": "Pouzdani ure\u0111aj"
+                },
+                "description": "Izaberite pouzdani ure\u0111aj",
+                "title": "iCloud pouzdani ure\u0111aj"
+            },
+            "user": {
+                "data": {
+                    "include_completed": "Uklju\u010di zavr\u0161ene podsetnike",
+                    "password": "Glavna lozinka (MFA)",
+                    "username": "E-po\u0161ta",
+                    "with_family": "Sa porodicom"
+                },
+                "description": "Unesite pristupne podatke",
+                "title": "iCloud pristupni podaci"
+            },
+            "verification_code": {
+                "data": {
+                    "request_new_code": "Zatra\u017ei novi verifikacioni kod",
+                    "verification_code": "Verifikacioni kod"
+                },
+                "description": "Unesite verifikacioni kod. Ostavite opciju \u201eKod je prikazan na Apple ure\u0111aju\u201c uklju\u010denom za kod koji se pojavi na iPhone, iPad ili Mac ure\u0111aju nakon izbora opcije Dozvoli. Isklju\u010dite je za kod primljen putem SMS-a. Ostavite opciju \u201eZatra\u017ei novi verifikacioni kod\u201c isklju\u010denom pri slanju koda.",
+                "title": "Kod za Apple nalog"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "activation_lock": {
+                "name": "Zaklju\u010davanje aktivacije"
+            },
+            "locating": {
+                "name": "Lociranje"
+            },
+            "location_accurate": {
+                "name": "Ta\u010dna lokacija"
+            },
+            "location_current": {
+                "name": "Trenutna lokacija"
+            },
+            "location_services": {
+                "name": "Usluge lokacije"
+            },
+            "lost_mode": {
+                "name": "Re\u017eim izgubljenog ure\u0111aja"
+            },
+            "low_power_mode": {
+                "name": "Re\u017eim niske potro\u0161nje"
+            },
+            "online": {
+                "name": "Na mre\u017ei"
+            },
+            "remote_lock": {
+                "name": "Daljinsko zaklju\u010davanje"
+            },
+            "wipe_in_progress": {
+                "name": "Brisanje je u toku"
+            }
+        },
+        "button": {
+            "play_sound": {
+                "name": "Pusti zvuk"
+            }
+        },
+        "sensor": {
+            "altitude": {
+                "name": "Nadmorska visina"
+            },
+            "battery_status": {
+                "name": "Status baterije",
+                "state": {
+                    "charging": "Punjenje",
+                    "full": "Puno",
+                    "not_charging": "Ne puni se"
+                }
+            },
+            "device_status": {
+                "name": "Status",
+                "state": {
+                    "error": "Gre\u0161ka",
+                    "offline": "Van mre\u017ee",
+                    "online": "Na mre\u017ei",
+                    "pending": "Na \u010dekanju",
+                    "unregistered": "Neregistrovano"
+                }
+            },
+            "floor_level": {
+                "name": "Sprat"
+            },
+            "last_location": {
+                "name": "Poslednji put lociran"
+            },
+            "last_locked": {
+                "name": "Poslednji put zaklju\u010dan"
+            },
+            "last_lost": {
+                "name": "Poslednji put izgubljen"
+            },
+            "last_wiped": {
+                "name": "Poslednji put obrisan"
+            },
+            "location_accuracy": {
+                "name": "Ta\u010dnost lokacije"
+            },
+            "location_type": {
+                "name": "Tip lokacije",
+                "state": {
+                    "cellular": "Mobilna mre\u017ea",
+                    "gps": "GPS",
+                    "wifi": "Wi-Fi"
+                }
+            },
+            "owner": {
+                "name": "Vlasnik"
+            }
+        }
+    },
+    "exceptions": {
+        "account_not_initialized": {
+            "message": "Nalog nije inicijalizovan: {entry}"
+        },
+        "album_not_found": {
+            "message": "Album nije prona\u0111en"
+        },
+        "album_type_not_specified": {
+            "message": "Tip albuma nije naveden"
+        },
+        "cannot_connect": {
+            "message": "Do\u0161lo je do gre\u0161ke pri povezivanju na iCloud: {error}"
+        },
+        "config_entry_not_found": {
+            "message": "Konfiguraciona stavka nije prona\u0111ena za nalog: {entry}"
+        },
+        "config_entry_not_loaded": {
+            "message": "Konfiguraciona stavka nije u\u010ditana"
+        },
+        "incomplete_media_source_identifier": {
+            "message": "Nepotpun identifikator izvora medija"
+        },
+        "invalid_media_source": {
+            "message": "Neispravan izvor medija"
+        },
+        "invalid_view_type": {
+            "message": "Neispravan tip prikaza albuma"
+        },
+        "no_device_found": {
+            "message": "Nije prona\u0111en nijedan iCloud ure\u0111aj"
+        },
+        "photo_not_found": {
+            "message": "Fotografija nije prona\u0111ena"
+        },
+        "unknown_media_item": {
+            "message": "Nepoznata stavka medija"
+        },
+        "unsupported_media_type": {
+            "message": "Nepodr\u017eani tip medija"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "include_completed": "Uklju\u010di zavr\u0161ene podsetnike"
+                }
+            }
+        }
+    },
+    "services": {
+        "display_message": {
+            "description": "Prikazuje poruku na Apple ure\u0111aju.",
+            "fields": {
+                "account": {
+                    "description": "Korisni\u010dko ime / e-po\u0161ta Apple naloga.",
+                    "name": "Nalog"
+                },
+                "device_name": {
+                    "description": "Naziv Apple ure\u0111aja na kojem \u0107e se prikazati poruka.",
+                    "name": "Naziv ure\u0111aja"
+                },
+                "message": {
+                    "description": "Sadr\u017eaj poruke.",
+                    "name": "Poruka"
+                },
+                "sound": {
+                    "description": "Pu\u0161ta zvuk pri prikazivanju poruke.",
+                    "name": "Zvuk"
+                }
+            },
+            "name": "Prika\u017ei poruku"
+        },
+        "lost_device": {
+            "description": "Prebacuje Apple ure\u0111aj u stanje izgubljenog ure\u0111aja.",
+            "fields": {
+                "account": {
+                    "description": "Korisni\u010dko ime / e-po\u0161ta Apple naloga.",
+                    "name": "Nalog"
+                },
+                "device_name": {
+                    "description": "Naziv Apple ure\u0111aja koji treba ozna\u010diti kao izgubljen.",
+                    "name": "Naziv ure\u0111aja"
+                },
+                "message": {
+                    "description": "Poruka koja \u0107e se prikazati u re\u017eimu izgubljenog ure\u0111aja.",
+                    "name": "Poruka"
+                },
+                "number": {
+                    "description": "Broj telefona za pozivanje u re\u017eimu izgubljenog ure\u0111aja. Mora sadr\u017eati pozivni broj dr\u017eave.",
+                    "name": "Broj"
+                }
+            },
+            "name": "Izgubljeni ure\u0111aj"
+        },
+        "play_sound": {
+            "description": "Pu\u0161ta zvuk izgubljenog ure\u0111aja na Apple ure\u0111aju.",
+            "fields": {
+                "account": {
+                    "description": "Korisni\u010dko ime / e-po\u0161ta Apple naloga.",
+                    "name": "Nalog"
+                },
+                "device_name": {
+                    "description": "Naziv Apple ure\u0111aja za reprodukciju zvuka.",
+                    "name": "Naziv ure\u0111aja"
+                }
+            },
+            "name": "Pusti zvuk"
+        },
+        "update": {
+            "description": "Zahteva a\u017euriranje stanja svih ure\u0111aja povezanih sa Apple nalogom.",
+            "fields": {
+                "account": {
+                    "description": "Korisni\u010dko ime / e-po\u0161ta Apple naloga.",
+                    "name": "Nalog"
+                }
+            },
+            "name": "A\u017euriraj"
+        }
+    }
+}

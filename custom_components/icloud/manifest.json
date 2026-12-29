@@ -1,0 +1,31 @@
+{
+  "domain": "icloud",
+  "name": "Apple iCloud",
+  "categories": [
+    "presence_location.phones_companion_apps",
+    "productivity_information.calendars_todos",
+    "productivity_information.documents_photos"
+  ],
+  "codeowners": [
+    "@thomasgregg"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
+  "dependencies": [
+    "http"
+  ],
+  "documentation": "https://github.com/thomasgregg/ha-icloud-session-fix",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "loggers": [
+    "keyrings.alt",
+    "pyicloud"
+  ],
+  "requirements": [
+    "pyicloud==2026.11.1"
+  ],
+  "version": "0.1.0b1",
+  "issue_tracker": "https://github.com/thomasgregg/ha-icloud-session-fix/issues"
+}

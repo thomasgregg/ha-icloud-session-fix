@@ -1,0 +1,296 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Account is already configured",
+            "no_device": "None of your devices have \"Find My\" activated",
+            "reauth_successful": "Re-authentication was successful",
+            "session_fix_unsupported": "This Home Assistant version is unsupported. Remove iCloud Session Fix and restart Home Assistant."
+        },
+        "error": {
+            "accept_terms_failed": "Failed to accept the updated terms of service",
+            "cannot_connect": "Failed to connect",
+            "icloud_start_failed": "Apple declined the start of sign-in twice (-900007), before checking the password. Sign-in has stopped.",
+            "invalid_auth": "Invalid authentication",
+            "send_verification_code": "Failed to send verification code",
+            "unknown": "Unexpected error",
+            "validate_verification_code": "Failed to verify your verification code, try again",
+            "account_locked": "Apple reported this Apple Account as locked. Unlock it at account.apple.com before trying again.",
+            "sms_code_not_requested": "Request a new verification code before submitting an SMS code. If no SMS arrives, use a code shown on an Apple device instead.",
+            "verification_code_expired": "That verification code is no longer valid; a new one has been requested"
+        },
+        "initiate_flow": {
+            "user": "Add account"
+        },
+        "step": {
+            "accept_terms": {
+                "description": "Apple has updated the terms of service for your Apple Account, and access to iCloud stays blocked until they are accepted. Submit to accept the updated terms and continue; the current terms are published at {terms_url}",
+                "title": "Accept updated terms of service"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "password": "Main password (MFA)",
+                    "username": "Email",
+                    "use_separate_session": "Use a separate session for this account"
+                },
+                "description": "Sign in again for {username}. If Apple has locked the account, recover access through Apple first.",
+                "title": "Sign in to iCloud for {name}",
+                "data_description": {
+                    "use_separate_session": "Use this if the saved session is causing problems. The original session files stay in place. Automatic sign-in pauses until you complete sign-in."
+                }
+            },
+            "trusted_device": {
+                "data": {
+                    "trusted_device": "Trusted device"
+                },
+                "description": "Select your trusted device",
+                "title": "iCloud trusted device"
+            },
+            "user": {
+                "data": {
+                    "include_completed": "Include completed reminders",
+                    "password": "Main password (MFA)",
+                    "username": "Email",
+                    "with_family": "With family"
+                },
+                "description": "Enter your credentials",
+                "title": "iCloud credentials"
+            },
+            "verification_code": {
+                "data": {
+                    "request_new_code": "Request a new verification code",
+                    "verification_code": "Verification code",
+                    "code_from_apple_device": "Code was shown on an Apple device"
+                },
+                "description": "Enter your verification code. Keep \"Code was shown on an Apple device\" enabled for a code displayed on an iPhone, iPad, or Mac after selecting Allow. Turn it off for a code received by SMS. Leave \"Request a new verification code\" off when submitting a code.",
+                "title": "Apple Account code"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "activation_lock": {
+                "name": "Activation lock"
+            },
+            "locating": {
+                "name": "Locating"
+            },
+            "location_accurate": {
+                "name": "Location accurate"
+            },
+            "location_current": {
+                "name": "Location current"
+            },
+            "location_services": {
+                "name": "Location services"
+            },
+            "lost_mode": {
+                "name": "Lost mode"
+            },
+            "low_power_mode": {
+                "name": "Low power mode"
+            },
+            "online": {
+                "name": "Online"
+            },
+            "remote_lock": {
+                "name": "Remote lock"
+            },
+            "wipe_in_progress": {
+                "name": "Wipe in progress"
+            }
+        },
+        "button": {
+            "play_sound": {
+                "name": "Play sound"
+            }
+        },
+        "sensor": {
+            "altitude": {
+                "name": "Altitude"
+            },
+            "battery_status": {
+                "name": "Battery status",
+                "state": {
+                    "charging": "Charging",
+                    "full": "Full",
+                    "not_charging": "Not charging"
+                }
+            },
+            "device_status": {
+                "name": "Status",
+                "state": {
+                    "error": "Error",
+                    "offline": "Offline",
+                    "online": "Online",
+                    "pending": "Pending",
+                    "unregistered": "Unregistered"
+                }
+            },
+            "floor_level": {
+                "name": "Floor"
+            },
+            "last_location": {
+                "name": "Last located"
+            },
+            "last_locked": {
+                "name": "Last locked"
+            },
+            "last_lost": {
+                "name": "Last lost"
+            },
+            "last_wiped": {
+                "name": "Last wiped"
+            },
+            "location_accuracy": {
+                "name": "Location accuracy"
+            },
+            "location_type": {
+                "name": "Location type",
+                "state": {
+                    "cellular": "Cellular",
+                    "gps": "GPS",
+                    "wifi": "Wi-Fi"
+                }
+            },
+            "owner": {
+                "name": "Owner"
+            }
+        }
+    },
+    "exceptions": {
+        "account_not_initialized": {
+            "message": "Account not initialized: {entry}"
+        },
+        "album_not_found": {
+            "message": "Album not found"
+        },
+        "album_type_not_specified": {
+            "message": "Album type not specified"
+        },
+        "cannot_connect": {
+            "message": "An error occurred while connecting to iCloud: {error}"
+        },
+        "config_entry_not_found": {
+            "message": "Config entry not found for account: {entry}"
+        },
+        "config_entry_not_loaded": {
+            "message": "Config entry not loaded"
+        },
+        "incomplete_media_source_identifier": {
+            "message": "Incomplete media source identifier"
+        },
+        "invalid_media_source": {
+            "message": "Invalid media source"
+        },
+        "invalid_view_type": {
+            "message": "Invalid album view type"
+        },
+        "no_device_found": {
+            "message": "No iCloud device found"
+        },
+        "photo_not_found": {
+            "message": "Photo not found"
+        },
+        "unknown_media_item": {
+            "message": "Unknown media item"
+        },
+        "unsupported_media_type": {
+            "message": "Unsupported media type"
+        },
+        "verification_required": {
+            "message": "Complete iCloud verification in Settings > Devices & services, then try again."
+        },
+        "device_session_changed": {
+            "message": "The iCloud session changed. Wait for the device list to refresh, then try again."
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "include_completed": "Include completed reminders"
+                }
+            }
+        }
+    },
+    "services": {
+        "display_message": {
+            "description": "Displays a message on an Apple device.",
+            "fields": {
+                "account": {
+                    "description": "Your Apple Account username/email.",
+                    "name": "Account"
+                },
+                "device_name": {
+                    "description": "The name of the Apple device to display the message.",
+                    "name": "Device name"
+                },
+                "message": {
+                    "description": "The content of your message.",
+                    "name": "Message"
+                },
+                "sound": {
+                    "description": "To make a sound when displaying the message.",
+                    "name": "Sound"
+                }
+            },
+            "name": "Display message"
+        },
+        "lost_device": {
+            "description": "Puts an Apple device in lost state.",
+            "fields": {
+                "account": {
+                    "description": "Your Apple Account username/email.",
+                    "name": "Account"
+                },
+                "device_name": {
+                    "description": "The name of the Apple device to set lost.",
+                    "name": "Device name"
+                },
+                "message": {
+                    "description": "The message to display in lost mode.",
+                    "name": "Message"
+                },
+                "number": {
+                    "description": "The phone number to call in lost mode. Must contain country code.",
+                    "name": "Number"
+                }
+            },
+            "name": "Lost device"
+        },
+        "play_sound": {
+            "description": "Plays the Lost device sound on an Apple device.",
+            "fields": {
+                "account": {
+                    "description": "Your Apple Account username/email.",
+                    "name": "Account"
+                },
+                "device_name": {
+                    "description": "The name of the Apple device to play the sound.",
+                    "name": "Device name"
+                }
+            },
+            "name": "Play sound"
+        },
+        "update": {
+            "description": "Asks for a state update of all devices linked to an Apple Account.",
+            "fields": {
+                "account": {
+                    "description": "Your Apple Account username/email.",
+                    "name": "Account"
+                }
+            },
+            "name": "Update"
+        }
+    },
+    "issues": {
+        "session_fix_active": {
+            "title": "Remove iCloud Session Fix before updating Home Assistant",
+            "description": "This temporary version replaces Apple iCloud in Home Assistant {version}. Before upgrading, move only the `custom_components/icloud` folder outside `custom_components`, then restart Home Assistant. Keep your iCloud entries."
+        },
+        "session_fix_unsupported": {
+            "title": "iCloud Session Fix is incompatible",
+            "description": "Sign-in is paused on Home Assistant {version}. Move the `custom_components/icloud` folder outside `custom_components`. Keep your iCloud entries and restart Home Assistant."
+        }
+    }
+}

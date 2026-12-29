@@ -1,0 +1,248 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "T\u00e1 an cuntas cumraithe cheana f\u00e9in",
+            "reauth_successful": "D'\u00e9irigh leis an athfh\u00edordheimhni\u00fa"
+        },
+        "error": {
+            "accept_terms_failed": "Theip ar ghlacadh leis na t\u00e9arma\u00ed seirbh\u00edse nuashonraithe",
+            "cannot_connect": "Theip ar an nascadh",
+            "invalid_auth": "F\u00edordheimhni\u00fa neamhbhail\u00ed",
+            "send_verification_code": "Theip ar an gc\u00f3d f\u00edoraithe a sheoladh",
+            "unknown": "Earr\u00e1id gan choinne",
+            "validate_verification_code": "Theip ar fh\u00edor\u00fa do ch\u00f3d f\u00edoraithe, d\u00e9an iarracht eile"
+        },
+        "initiate_flow": {
+            "user": "Cuir cuntas leis"
+        },
+        "step": {
+            "accept_terms": {
+                "description": "T\u00e1 t\u00e9arma\u00ed seirbh\u00edse do Chuntas Apple nuashonraithe ag Apple, agus fanfaidh rochtain ar iCloud bloc\u00e1ilte go dt\u00ed go nglacfar leo. Cuir isteach chun glacadh leis na t\u00e9arma\u00ed nuashonraithe agus lean ar aghaidh; t\u00e1 na t\u00e9arma\u00ed reatha foilsithe ag {terms_url}",
+                "title": "Glac le t\u00e9arma\u00ed seirbh\u00edse nuashonraithe"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "username": "R\u00edomhphost"
+                }
+            },
+            "trusted_device": {
+                "data": {
+                    "trusted_device": "Gl\u00e9as iontaofa"
+                },
+                "description": "Roghnaigh do ghl\u00e9as iontaofa",
+                "title": "gl\u00e9as iontaofa iCloud"
+            },
+            "user": {
+                "data": {
+                    "include_completed": "Cuir meabhr\u00fach\u00e1in chr\u00edochnaithe san \u00e1ireamh",
+                    "username": "R\u00edomhphost",
+                    "with_family": "Leis an teaghlach"
+                },
+                "description": "Cuir isteach do chuid dinti\u00fair",
+                "title": "dinti\u00fair iCloud"
+            },
+            "verification_code": {
+                "data": {
+                    "request_new_code": "Iarr c\u00f3d f\u00edoraithe nua",
+                    "verification_code": "C\u00f3d f\u00edoraithe"
+                }
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "activation_lock": {
+                "name": "Glas gn\u00edomhachtaithe"
+            },
+            "locating": {
+                "name": "Ag aimsi\u00fa"
+            },
+            "location_accurate": {
+                "name": "Su\u00edomh cruinn"
+            },
+            "location_current": {
+                "name": "Su\u00edomh reatha"
+            },
+            "location_services": {
+                "name": "Seirbh\u00eds\u00ed su\u00edmh"
+            },
+            "lost_mode": {
+                "name": "M\u00f3d caillte"
+            },
+            "low_power_mode": {
+                "name": "M\u00f3d \u00edsealchumhachta"
+            },
+            "online": {
+                "name": "Ar l\u00edne"
+            },
+            "remote_lock": {
+                "name": "Glas\u00e1il chianda"
+            },
+            "wipe_in_progress": {
+                "name": "Scriosadh ar si\u00fal"
+            }
+        },
+        "button": {
+            "play_sound": {
+                "name": "Seinn fuaim"
+            }
+        },
+        "sensor": {
+            "altitude": {
+                "name": "Airde"
+            },
+            "battery_status": {
+                "name": "St\u00e1das na ceallra\u00ed",
+                "state": {
+                    "charging": "Ag lucht\u00fa",
+                    "full": "L\u00e1n",
+                    "not_charging": "Gan a bheith ag lucht\u00fa"
+                }
+            },
+            "device_status": {
+                "name": "St\u00e1das",
+                "state": {
+                    "error": "Earr\u00e1id",
+                    "offline": "As l\u00edne",
+                    "online": "Ar l\u00edne",
+                    "pending": "Ar feitheamh",
+                    "unregistered": "Neamhchl\u00e1raithe"
+                }
+            },
+            "floor_level": {
+                "name": "Url\u00e1r"
+            },
+            "last_location": {
+                "name": "Aims\u00edodh go deireanach \u00e9"
+            },
+            "last_locked": {
+                "name": "Glas\u00e1ilte go deireanach"
+            },
+            "last_lost": {
+                "name": "Caillte go deireanach"
+            },
+            "last_wiped": {
+                "name": "Scriosta go deireanach"
+            },
+            "location_accuracy": {
+                "name": "Cruinneas su\u00edmh"
+            },
+            "location_type": {
+                "name": "Cine\u00e1l su\u00edmh",
+                "state": {
+                    "cellular": "Ceallach",
+                    "gps": "GPS",
+                    "wifi": "Wi-Fi"
+                }
+            },
+            "owner": {
+                "name": "\u00dain\u00e9ir"
+            }
+        }
+    },
+    "exceptions": {
+        "account_not_initialized": {
+            "message": "N\u00edor cuireadh t\u00fas leis an gcuntas: {entry}"
+        },
+        "album_not_found": {
+            "message": "N\u00edor aims\u00edodh albam"
+        },
+        "album_type_not_specified": {
+            "message": "N\u00edor sonra\u00edodh cine\u00e1l albaim"
+        },
+        "cannot_connect": {
+            "message": "Tharla earr\u00e1id agus nasc \u00e1 dh\u00e9anamh le iCloud: {error}"
+        },
+        "config_entry_not_found": {
+            "message": "Iontr\u00e1il chumra\u00edochta gan aimsi\u00fa don chuntas: {entry}"
+        },
+        "config_entry_not_loaded": {
+            "message": "N\u00edor l\u00f3d\u00e1ileadh an iontr\u00e1il chumra\u00edochta"
+        },
+        "incomplete_media_source_identifier": {
+            "message": "Aitheant\u00f3ir foinse me\u00e1n neamhioml\u00e1n"
+        },
+        "invalid_media_source": {
+            "message": "Foinse me\u00e1n neamhbhail\u00ed"
+        },
+        "invalid_view_type": {
+            "message": "Cine\u00e1l radhairc albaim neamhbhail\u00ed"
+        },
+        "no_device_found": {
+            "message": "N\u00edor aims\u00edodh aon fheiste iCloud"
+        },
+        "photo_not_found": {
+            "message": "N\u00edor aims\u00edodh an grianghraf"
+        },
+        "unknown_media_item": {
+            "message": "M\u00edr me\u00e1n anaithnid"
+        },
+        "unsupported_media_type": {
+            "message": "Cine\u00e1l me\u00e1n nach dtaca\u00edtear leis"
+        }
+    },
+    "services": {
+        "display_message": {
+            "description": "Taispe\u00e1nann s\u00e9 teachtaireacht ar ghl\u00e9as Apple.",
+            "fields": {
+                "account": {
+                    "name": "Cuntas"
+                },
+                "device_name": {
+                    "description": "Ainm an ghl\u00e9is Apple chun an teachtaireacht a thaispe\u00e1int.",
+                    "name": "Ainm an ghl\u00e9is"
+                },
+                "message": {
+                    "description": "\u00c1bhar do theachtaireachta.",
+                    "name": "Teachtaireacht"
+                },
+                "sound": {
+                    "description": "Chun fuaim a dh\u00e9anamh agus an teachtaireacht \u00e1 taispe\u00e1int.",
+                    "name": "Fuaim"
+                }
+            },
+            "name": "Teachtaireacht taispe\u00e1na"
+        },
+        "lost_device": {
+            "description": "Cuireann s\u00e9 gl\u00e9as Apple i riocht caillte.",
+            "fields": {
+                "account": {
+                    "name": "Cuntas"
+                },
+                "device_name": {
+                    "description": "Ainm an ghl\u00e9as Apple at\u00e1 le socr\u00fa caillte.",
+                    "name": "Ainm an ghl\u00e9is"
+                },
+                "message": {
+                    "description": "An teachtaireacht le taispe\u00e1int i m\u00f3d caillte.",
+                    "name": "Teachtaireacht"
+                },
+                "number": {
+                    "name": "Uimhir"
+                }
+            },
+            "name": "Gl\u00e9as caillte"
+        },
+        "play_sound": {
+            "description": "Seinneann s\u00e9 an fhuaim Gl\u00e9as Caillte ar ghl\u00e9as Apple.",
+            "fields": {
+                "account": {
+                    "name": "Cuntas"
+                },
+                "device_name": {
+                    "description": "Ainm an ghl\u00e9is Apple chun an fhuaim a sheinm.",
+                    "name": "Ainm an ghl\u00e9is"
+                }
+            },
+            "name": "Seinn fuaim"
+        },
+        "update": {
+            "fields": {
+                "account": {
+                    "name": "Cuntas"
+                }
+            },
+            "name": "Nuashonr\u00fa"
+        }
+    }
+}
