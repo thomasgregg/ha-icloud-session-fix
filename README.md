@@ -22,7 +22,11 @@
 iCloud Session Fix temporarily replaces the built-in integration. It lets you use a code Apple already sent and retries one specific sign-in error once. It also helps keep Find My connected **without requesting extra locations**.
 
 > [!IMPORTANT]
-> **If the built-in integration works for you, keep using it.** This community release candidate replaces Apple iCloud for **all accounts** on your installation. It has access to their credentials, sessions and device data. It cannot unlock an Apple Account, and we don’t yet know whether it prevents account locks.
+> **If the built-in integration works for you, keep using it.** This community release candidate replaces Apple iCloud for **all accounts** on your installation.
+
+**Your privacy**
+
+Home Assistant stores your iCloud credentials and session files locally. The integration connects directly to Apple to sign you in, verify your account and sync your iCloud data. It adds no analytics and sends no passwords, verification codes, locations or other iCloud data to this project’s maintainers. [Home Assistant’s own analytics](https://www.home-assistant.io/integrations/analytics/) are off unless you opt in.
 
 ## How it works
 
@@ -62,7 +66,7 @@ The refresh runs automatically when polling is enabled. Keep your usual location
 | Apple accepts your code, then the device list fails to load. | Keeps you on the existing account’s sign-in form with the password field empty. If the session is still valid, you can retry without a new code. |
 | One account keeps failing to sign in. | Lets you [try a separate session](#signing-in-again) for that account while preserving the original files. |
 
-If Apple reports an account lock, **stop and [restore access with Apple](https://support.apple.com/en-us/102640)**. RC3 skips the extra recovery attempt. For a loaded account, automatic sign-in stays paused even if you close the prompt. Reloading the entry or restarting Home Assistant ends that pause.
+If Apple reports an account lock, **stop and [restore access with Apple](https://support.apple.com/en-us/102640)**. RC3 skips the extra recovery attempt. For a loaded account, it pauses automatic sign-in until you reload the entry or restart Home Assistant. Closing the prompt leaves the pause in place. We haven’t verified whether this prevents future locks.
 
 ## Compatibility
 
