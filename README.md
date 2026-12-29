@@ -28,13 +28,23 @@ This beta brings fixes from three upstream pull requests to Core 2026.12.4. Stat
 
 The only recovery workaround unique to this beta is the option to [use a separate session for one account](#signing-in-again). A merged pull request can take time to reach a Home Assistant release.
 
+## What you are installing
+
+This beta is a modified version of Home Assistant’s built-in Apple iCloud integration. It includes fixes for sign-in and Find My sessions.
+
+- After you restart Home Assistant, it loads the modified version for **all configured iCloud accounts**.
+- Your existing accounts, entities and automations stay in place. You do not need to add another integration or set up your accounts again.
+- [Removing the folder](#removal) and restarting Home Assistant restores the built-in version.
+
 ## Installation
 
-1. Confirm that your **Core** version is exactly **2026.12.4**. Make a backup and check that you can access the configuration folder even if Home Assistant cannot start.
-2. Check for an existing `custom_components/icloud` folder. If it exists, stop. Do not mix this package with another override.
-3. Download **icloud-session-fix.zip** from the release. Extract it locally. Copy the enclosed `icloud` folder into your Home Assistant configuration directory under `custom_components`. The resulting path should be `custom_components/icloud/manifest.json`.
-4. Restart Home Assistant. Under **Settings → Devices & services → Apple iCloud**, keep the existing accounts. You do not need to add them again. A notice in **Settings → System → Repairs** reminds you to remove the override before upgrading.
-5. Check the existing trackers and their assignments under **People**. Allow time for the first location update before relying on presence automations.
+1. Confirm that you are running **Home Assistant Core 2026.12.4**. Make a backup and check that you can access your configuration folder even if Home Assistant cannot start.
+2. Check your configuration folder for `custom_components/icloud`. **If it already exists, stop.** Do not overwrite or merge it with this beta.
+3. [Download icloud-session-fix.zip](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-beta.1/icloud-session-fix.zip). Extract the ZIP on your computer and open the `custom_components` folder inside it.
+4. Copy only the `icloud` folder into `custom_components` in your Home Assistant configuration folder. Create `custom_components` if needed. If your configuration folder is `/config`, you should now have `/config/custom_components/icloud/manifest.json`.
+5. Restart Home Assistant. Keep your existing accounts under **Settings → Devices & services → Apple iCloud**. If prompted, [sign in again](#signing-in-again).
+
+Check your trackers and their assignments under **People**. Wait for the first location update before relying on presence automations. A notice in **Settings → System → Repairs** reminds you to remove the override before upgrading Home Assistant.
 
 Use the release ZIP for manual installation. Marketplace can block uninstall while iCloud entries exist. Choosing **Delete and uninstall** would remove the setups you want to keep. See [Home Assistant’s Marketplace documentation](https://www.home-assistant.io/integrations/marketplace/#uninstalling-a-repository).
 
