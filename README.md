@@ -11,7 +11,7 @@ This integration tries to keep the session alive by contacting Find My every fiv
 
 **RC3 · Home Assistant Core 2026.12.x (stable releases only)**
 
-[Download RC3 (ZIP)](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-rc.3/icloud-session-fix.zip) · [Release notes and checksum](https://github.com/thomasgregg/ha-icloud-session-fix/releases/tag/v0.1.0-rc.3) · [Compatibility](#compatibility) · [Installation](#installation) · [Upgrade](#upgrade-from-an-earlier-beta) · [Removal](#removal) · [Changes from Core](CHANGES.md)
+[Download RC3 (ZIP)](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-rc.3/icloud-session-fix.zip) · [Release notes and checksum](https://github.com/thomasgregg/ha-icloud-session-fix/releases/tag/v0.1.0-rc.3) · [Install](#installation) · [Upgrade](#upgrade-from-an-earlier-beta) · [Update warnings](#update-warnings-and-recovery) · [Recover or remove](#removal) · [Changes from Core](CHANGES.md)
 
 ## When it may help
 
@@ -29,13 +29,9 @@ If Apple reports an account lock, **stop and [restore access with Apple](https:/
 
 ## Compatibility
 
-RC3 was [tested with simulated Apple responses](https://github.com/thomasgregg/ha-icloud-session-fix/actions/runs/52601088759) on **Core 2026.12.0 through 2026.12.4**. Later stable December patches can use the same ZIP if the compatibility checks pass. Future patch numbers were simulated.
+RC3 supports **stable Home Assistant Core 2026.12.x** while the required library and interfaces remain compatible. [Automated tests](https://github.com/thomasgregg/ha-icloud-session-fix/actions/runs/52601088759) used simulated Apple responses on Core 2026.12.0 through 2026.12.4. Later patch numbers were simulated. You can keep the same ZIP for compatible December patches.
 
-- **For December patches**, RC3 checks the bundled iCloud requirement, the installed `pyicloud==2026.11.1` and selected interfaces at startup and before sign-in. If a check fails, RC3 blocks setup or sign-in and raises a repair error. A changed dependency may only be detected after the update.
-- **Before a preview build or a new monthly release**, [remove RC3](#removal). When the Supervisor Core update entity offers such a version, RC3 warns you under **Settings → System → Repairs**. You can still update Core, but RC3 will block iCloud setup on that version. Without that entity, check the target version yourself.
-- **Using Beta 5?** [Upgrade to RC3](#upgrade-from-an-earlier-beta) before moving to another stable December patch. Beta 5 only supports Core 2026.12.4.
-
-These checks cannot detect every change in behavior. An import failure can prevent the repair message from appearing. Keep a backup and access to your configuration folder. Home Assistant does not automatically switch back to the built-in integration.
+Before a preview build or a different monthly release, [remove RC3](#removal). [Read when the update warning appears](#update-warnings-and-recovery). A missing warning does not guarantee compatibility.
 
 ## What you are installing
 
@@ -79,13 +75,54 @@ The original session files stay in place. If you interrupt recovery, automatic s
 
 Stop retrying if Apple reports a lock, declines the start of sign-in twice or keeps asking for new codes. If Apple asks you to accept new terms, complete that on [iCloud.com](https://www.icloud.com/) first. Never share passwords, verification codes, cookies or session files in an issue.
 
+## Update warnings and recovery
+
+**Already updated and iCloud won’t load?** [Restore the built-in integration](#removal) on your current Core version. A compatibility error alone is no reason to reset your Apple password or downgrade Home Assistant. If you can’t open Home Assistant, see [recovery without the dashboard](#if-the-dashboard-wont-open).
+
+Home Assistant loads this project’s copy of iCloud first, even after a Core update. If that copy is incompatible, RC3 stops before signing in. Home Assistant does not automatically fall back to its built-in copy.
+
+### Before updating Core
+
+RC3 watches the Core update offered by Supervisor. The warning appears in **Settings → System → Repairs** and does not block the Core update.
+
+| What Supervisor shows | What RC3 does |
+| --- | --- |
+| No update or a stable December patch such as `2026.12.5` | No advance warning. An earlier warning clears when the offer disappears or changes to a supported version. |
+| A preview or another monthly release such as `2027.1.0` | Shows **Check iCloud Session Fix before updating to 2027.1.0** with the offered version. You can stay on the current compatible version. Before upgrading, [remove RC3](#removal), restart and verify iCloud. |
+| Core update entity missing, disabled, unavailable or unaware of the update | No advance warning. Check the target version yourself, especially before manual updates or enabling automatic updates. |
+
+**Seeing “Remove iCloud Session Fix before updating Home Assistant” all the time?** Beta 5 and RC1 show that reminder even with no update pending. Check `version` in `custom_components/icloud/manifest.json`. On Core 2026.12.4, [upgrade to RC3](#upgrade-from-an-earlier-beta) before another stable December patch. For a different monthly release, remove the override first.
+
+### After updating Core
+
+The update offer only tells RC3 the version number. At startup and before sign-in, RC3 checks Core’s bundled iCloud requirement, the installed `pyicloud==2026.11.1` and selected interfaces. A December patch can therefore fail a check even if there was no advance warning.
+
+- **iCloud Session Fix is incompatible** means the installed Core version is outside the stable December series.
+- **iCloud Session Fix failed its compatibility check** means RC3 could not verify the library or required interfaces.
+- **No repair, but iCloud failed to load?** An import failure can prevent the repair from appearing. Check **Settings → System → Logs** for `custom_components.icloud`.
+
+For either error or a failed override, follow [Removal](#removal). Dismissing a repair leaves the same code in place.
+
 ## Removal
 
-1. Move **only** the `icloud` folder provided by this project completely outside `custom_components`. Renaming it inside the same directory is insufficient.
-2. Restart Home Assistant. Keep your Apple iCloud accounts in **Devices & services**. Do not delete the entries or the built-in iCloud storage.
-3. Confirm that the original trackers are present and any compatibility warning has cleared. Complete native reauthentication if requested. You can now update Core.
+Use these steps before leaving the stable December series or if you already updated with the override installed. They restore the Apple iCloud integration bundled with your **currently installed** Core version.
 
-Removal restores the bundled code. It cannot undo changes Apple made to a session or reverse a password update. The built-in integration does not use this project's separate session files. If you opted in, see [storage and cleanup](CHANGES.md#storage-and-cleanup).
+> [!IMPORTANT]
+> Keep the Apple iCloud entries in **Settings → Devices & services**. Leave `.storage` and all session files untouched. Do not select **Delete and uninstall** or remove the entire `custom_components` folder.
+
+1. Keep your last working backup. If Home Assistant is accessible, make a fresh backup too. [Find your configuration directory](https://www.home-assistant.io/docs/configuration/#to-find-the-configuration-directory) under **Settings → System → Repairs → ⋮ → System information**. It contains `configuration.yaml`.
+2. With your file editor or file share, move **only this project’s** `custom_components/icloud` folder completely outside `custom_components`. For example, move `/config/custom_components/icloud` to `/config/icloud-rc3-disabled` if that destination is unused. Confirm the original path is gone. Renaming the folder inside `custom_components` is insufficient.
+3. [Restart Home Assistant](https://www.home-assistant.io/common-tasks/general/restarting/) from **Settings → System → power icon → Restart Home Assistant**. Reloading the iCloud entry alone will keep the old code in memory.
+4. Open **Settings → Devices & services → Apple iCloud**. Check the existing accounts. If prompted, complete the built-in sign-in flow. If you used **Use a separate session for this account**, the built-in integration returns to its original session files and may ask you to verify again. Do not copy session files between folders.
+5. Check that the compatibility repair has cleared, the original trackers are available and their assignments under **People** are correct. Wait for a fresh location update before relying on presence automations. If you removed RC3 ahead of a Core update, you can now proceed with that update.
+
+**If iCloud still fails**, confirm the original folder is gone from the active configuration directory and check **Settings → System → Logs** for iCloud errors. If Apple reports a lock or repeatedly asks for codes, stop retrying and [restore access with Apple](https://support.apple.com/en-us/102640). Removing RC3 cannot reverse a password change or unlock an account. See [storage and cleanup](CHANGES.md#storage-and-cleanup) for details about unused recovery files.
+
+### If the dashboard won't open
+
+Use an existing file share, terminal or host access to move the folder as described in step 2. On Home Assistant Container, use the host folder mounted at `/config`. Restart Home Assistant using your normal host controls, then resume at step 4.
+
+To start with custom integrations disabled, follow [Home Assistant’s safe mode guide](https://www.home-assistant.io/docs/troubleshooting_general/#restarting-home-assistant-in-safe-mode). On Home Assistant OS with the Home Assistant CLI available, run `ha core restart --safe-mode`. Safe mode disables **all** custom integrations temporarily. Move the override out of `custom_components` if it is still there, then restart normally and verify the existing accounts and trackers. If you have no file or console access, recover that access first. Use a [backup restore](https://www.home-assistant.io/common-tasks/general/backups/) only as a last resort. It can undo newer changes and bring back the override if the backup included it.
 
 ## Testing idle sessions
 
