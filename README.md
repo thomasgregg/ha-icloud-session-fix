@@ -16,6 +16,18 @@ Temporary sign-in and Find My session fixes for the **built-in Apple iCloud inte
 
 This cannot unlock an Apple Account, prevent every lockout or guarantee that Apple will accept a session. If Apple reports a lock, stop and [restore access with Apple](https://support.apple.com/en-us/102640) first. If Apple asks you to accept new terms, complete that on [iCloud.com](https://www.icloud.com/) first.
 
+## Upstream pull requests
+
+This beta adapts three fixes for Core 2026.12.4. Follow the links for the latest review and merge status.
+
+| Pull request | What changes |
+| --- | --- |
+| [Home Assistant Core #199968](https://github.com/home-assistant/core/pull/199968) | Skip the extra session recovery attempt when Apple reports a locked account. |
+| [Home Assistant Core #200194](https://github.com/home-assistant/core/pull/200194) | Refresh idle Find My sessions between location polls without requesting another location fix. |
+| [pyicloud #643](https://github.com/timlaing/pyicloud/pull/643) | Retry sign-in initialization once for Apple error `-900007`, before Apple checks the password. |
+
+The [separate session option](#signing-in-again) is specific to this beta. A merged pull request can take time to reach a Home Assistant release.
+
 ## Installation
 
 1. Confirm that your **Core** version is exactly **2026.12.4**. Make a backup and check that you can access the configuration folder even if Home Assistant cannot start.
@@ -46,6 +58,6 @@ Removal restores the bundled code. It cannot undo changes Apple made to a sessio
 
 ## Status
 
-This is a temporary community backport. The plan is to retire it once the corresponding fixes ship in Home Assistant and pyicloud. Check the [upstream work](CHANGES.md#upstream-work) before installing a newer version.
+This is a temporary community backport. The plan is to retire it once the corresponding fixes ship in Home Assistant and pyicloud. Check the [upstream pull requests](#upstream-pull-requests) before installing a newer version.
 
 For limitations, compatibility, attribution and reproducible offline tests, see [CHANGES.md](CHANGES.md). Report issues [here](https://github.com/thomasgregg/ha-icloud-session-fix/issues) with your Core version, beta version and a redacted description. Please reproduce problems with the built-in version before reporting them to Home Assistant.
