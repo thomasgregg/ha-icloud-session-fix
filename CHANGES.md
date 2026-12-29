@@ -2,13 +2,19 @@
 
 The baseline is [Apple iCloud in Core 2026.12.4](https://github.com/home-assistant/core/tree/2026.12.4/homeassistant/components/icloud). The component retains the `icloud` domain, config-entry version, platform names, device identifiers, tracker unique IDs and `pyicloud==2026.11.1` dependency. It uses Home Assistant's config flow, verification forms, translated strings and Repairs.
 
+## Beta 4
+
+- A location update can leave Apple waiting for two-step verification even when the update returns normally. Home Assistant now asks you to select a trusted device. If Apple also reports two-factor authentication, you get the code form.
+- If a manual update overlaps a verification request, a replacement login alone cannot dismiss the prompt. Home Assistant keeps the original session available for verification until the replacement reads devices successfully or presents its own challenge. An explicit account lock still stops recovery.
+- Tests use Home Assistant service calls and simulated time to cover queued updates, cancellation, outages, account locks and the session that receives a verification code.
+
+[Upgrade from an earlier beta](README.md#upgrade-from-an-earlier-beta) on Core 2026.12.4 only.
+
 ## Beta 3
 
 - After Apple accepts a code, a failed device lookup could reopen the initial setup form with the account credentials filled in. The [Core follow-up](https://github.com/thomasgregg/core/commit/809864c64408292445bb9d2a93ab7508ff3715a2) resumes reauthentication with a blank password. Initial setup is unchanged.
 - The existing entry stays untouched until the lookup succeeds. Opening the form or submitting an empty password does not retry the lookup. Entering the same password can reuse the verified session.
 - Tests cover a replacement password, a challenge on an active session and the optional separate session. The last case also checks that automatic sign-in stays paused until recovery succeeds.
-
-[Upgrade from Beta 1 or 2](README.md#upgrade-from-beta-1-or-2) on Core 2026.12.4 only.
 
 ## Beta 2
 

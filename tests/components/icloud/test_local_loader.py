@@ -12,7 +12,7 @@ async def test_real_override(hass):
     assert version("pyicloud") == "2026.11.1"
     assert not integration.is_built_in
     assert integration.pkg_path == "custom_components.icloud"
-    assert str(integration.version) == "0.1.0b3"
+    assert str(integration.version) == "0.1.0b4"
     component = await integration.async_get_component()
     assert component.IcloudAccount is account.IcloudAccount
     print("Verified override", integration.pkg_path, __version__, version("pyicloud"))

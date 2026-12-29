@@ -2,12 +2,12 @@
 
 Temporary sign-in and Find My session fixes for the **built-in Apple iCloud integration** in Home Assistant Core **2026.12.4**.
 
-[Download Beta 3](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-beta.3/icloud-session-fix.zip) · [Release notes and checksum](https://github.com/thomasgregg/ha-icloud-session-fix/releases/tag/v0.1.0-beta.3) · [Upgrade from Beta 1 or 2](#upgrade-from-beta-1-or-2) · [Removal](#removal) · [Changes from Core](CHANGES.md)
+[Download Beta 4](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-beta.4/icloud-session-fix.zip) · [Release notes and checksum](https://github.com/thomasgregg/ha-icloud-session-fix/releases/tag/v0.1.0-beta.4) · [Upgrade from an earlier beta](#upgrade-from-an-earlier-beta) · [Removal](#removal) · [Changes from Core](CHANGES.md)
 
 > [!IMPORTANT]
 > This independent beta takes the place of the built-in integration for **all** Apple iCloud accounts on the installation. It has access to the same credentials, sessions and device data. Remove it before updating Home Assistant. If iCloud already works for you, stay with the built-in integration.
 
-**Already using Beta 1 or 2?** [Upgrade to Beta 3](#upgrade-from-beta-1-or-2). If Apple accepts your code but Home Assistant cannot load your devices, earlier versions could reopen initial setup with the password filled in. Beta 3 keeps you on the existing account’s sign-in form with a blank password.
+**Already using an earlier beta?** [Upgrade to Beta 4](#upgrade-from-an-earlier-beta). If Apple asks for two-step verification during a location update, Home Assistant now shows the trusted-device picker. If a manual update overlaps a verification request and the replacement session cannot load your devices, the original prompt stays available.
 
 ## When it may help
 
@@ -28,7 +28,7 @@ This beta brings fixes from three upstream pull requests to Core 2026.12.4. Stat
 | [Home Assistant Core #200194](https://github.com/home-assistant/core/pull/200194) | **Open** | Refresh idle Find My sessions between polls without requesting a location. Opening the password form or submitting an empty password no longer triggers sign-in. You can use the code Apple already sent to your trusted device. |
 | [pyicloud #643](https://github.com/timlaing/pyicloud/pull/643) | **Open** | Retry sign-in initialization once for Apple error `-900007`, before Apple checks the password. |
 
-The [post-verification fix](https://github.com/thomasgregg/core/commit/809864c64408292445bb9d2a93ab7508ff3715a2) is on a separate Core fork branch. It is included in Beta 3. This beta also lets you [use a separate session for one account](#signing-in-again). A merged pull request can take time to reach a Home Assistant release.
+The [post-verification fix](https://github.com/thomasgregg/core/commit/809864c64408292445bb9d2a93ab7508ff3715a2) is on a separate Core fork branch. It has been included since Beta 3. This beta also lets you [use a separate session for one account](#signing-in-again). A merged pull request can take time to reach a Home Assistant release.
 
 ## What you are installing
 
@@ -42,7 +42,7 @@ This beta is a modified version of Home Assistant’s built-in Apple iCloud inte
 
 1. Confirm that you are running **Home Assistant Core 2026.12.4**. Make a backup and check that you can access your configuration folder even if Home Assistant cannot start.
 2. Check your configuration folder for `custom_components/icloud`. **If it already exists, stop.** Do not overwrite or merge it with this beta.
-3. [Download icloud-session-fix.zip](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-beta.3/icloud-session-fix.zip). Extract the ZIP on your computer and open the `custom_components` folder inside it.
+3. [Download icloud-session-fix.zip](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-beta.4/icloud-session-fix.zip). Extract the ZIP on your computer and open the `custom_components` folder inside it.
 4. Copy only the `icloud` folder into `custom_components` in your Home Assistant configuration folder. Create `custom_components` if needed. If your configuration folder is `/config`, you should now have `/config/custom_components/icloud/manifest.json`.
 5. Restart Home Assistant. Keep your existing accounts under **Settings → Devices & services → Apple iCloud**. If prompted, [sign in again](#signing-in-again).
 
@@ -52,13 +52,15 @@ Use the release ZIP for manual installation. Marketplace can block uninstall whi
 
 <a id="upgrade-from-beta-1"></a>
 
-## Upgrade from Beta 1 or 2
+<a id="upgrade-from-beta-1-or-2"></a>
 
-Use these steps only if the existing folder came from this project's Beta 1 or Beta 2 and you are still on **Core 2026.12.4**.
+## Upgrade from an earlier beta
 
-1. Make a backup and extract the [Beta 3 ZIP](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-beta.3/icloud-session-fix.zip) outside your configuration folder.
+Use these steps only if the existing folder came from this project's Beta 1, 2 or 3 and you are still on **Core 2026.12.4**.
+
+1. Make a backup and extract the [Beta 4 ZIP](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-beta.4/icloud-session-fix.zip) outside your configuration folder.
 2. Move the entire existing `custom_components/icloud` folder outside `custom_components`. Copy the extracted `icloud` folder into its place. Do not merge the folders. Leave your accounts and `.storage` files alone.
-3. Check that `custom_components/icloud/manifest.json` shows `0.1.0b3`, then restart Home Assistant. Check your trackers and wait for a fresh location update before relying on presence automations.
+3. Check that `custom_components/icloud/manifest.json` shows `0.1.0b4`, then restart Home Assistant. Check your trackers and wait for a fresh location update before relying on presence automations.
 
 If you need to return to the built-in integration, follow [Removal](#removal).
 
@@ -84,7 +86,7 @@ Removal restores the bundled code. It cannot undo changes Apple made to a sessio
 
 ## Testing idle sessions
 
-This beta refreshes Find My every five minutes between longer location polls. It adds network requests without asking for a new location. If you have manually changed `refresh_interval`, restore the original settings before testing. Keep your usual polling interval.
+This beta refreshes Find My every five minutes between longer location polls. It adds network requests without asking for a new location. The underlying library can still try to sign in again if Apple rejects a request. If you have manually changed `refresh_interval`, restore the original settings before testing. Keep your usual polling interval.
 
 If you [report your results](https://github.com/thomasgregg/ha-icloud-session-fix/issues), include your Core and beta versions, maximum polling interval, nights tested with devices at home and whether sign-in prompts returned. Please omit account names, locations, codes and session data.
 
