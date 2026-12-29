@@ -43,6 +43,10 @@ ACCEPT = {
         ([(400, {"serviceErrors": [{"code": "-20101"}]})], "invalid_auth"),
         ([(429, REFUSAL)], "invalid_auth"),
         ([(400, {**REFUSAL, "iteration": 1})], "invalid_auth"),
+        ([(400, {**REFUSAL, "iteration": False})], "invalid_auth"),
+        ([(400, {**REFUSAL, "iteration": 0.0})], "invalid_auth"),
+        ([(400, {**REFUSAL, "iteration": "0"})], "invalid_auth"),
+        ([(400, {**REFUSAL, "iteration": None})], "invalid_auth"),
         ([(400, "retry_after")], "invalid_auth"),
         (
             [(200, ACCEPT), (401, {"serviceErrors": [{"code": "-20101"}]})],

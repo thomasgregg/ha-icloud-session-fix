@@ -1860,11 +1860,28 @@ async def test_trusted_device_read_retry(
         new_callable=PropertyMock,
         create=True,
         side_effect=[PyiCloudAPIResponseException("offline", 503), TRUSTED_DEVICES],
-    ):
+    ) as trusted:
         flow = await entry.start_reauth_flow(hass)
         assert flow["step_id"] == "reauth_confirm"
         assert flow["errors"] == {"base": "cannot_connect"}
-        result = await hass.config_entries.flow.async_configure(flow["flow_id"], {})
+        assert flow["data_schema"]({}) == {CONF_PASSWORD: ""}
+
+        flow_id = flow["flow_id"]
+        reopened = await hass.config_entries.flow.async_configure(flow_id)
+        assert reopened["step_id"] == "reauth_confirm"
+        assert reopened["data_schema"]({}) == {CONF_PASSWORD: ""}
+
+        for data in ({}, {CONF_PASSWORD: ""}):
+            result = await hass.config_entries.flow.async_configure(flow_id, data)
+            assert result["step_id"] == "reauth_confirm"
+            assert result["errors"] == {CONF_PASSWORD: "invalid_auth"}
+        trusted.assert_called_once_with()
+        service.authenticate.assert_not_called()
+
+        result = await hass.config_entries.flow.async_configure(
+            flow_id, {CONF_PASSWORD: PASSWORD}
+        )
+        assert trusted.call_count == 2
     assert result["step_id"] == CONF_TRUSTED_DEVICE
     await _poll(hass, freezer)
     service.authenticate.assert_not_called()

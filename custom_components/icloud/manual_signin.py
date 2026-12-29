@@ -38,7 +38,10 @@ def _initial_refusal(error: PyiCloudFailedLoginException) -> bool:
         body = response.json()
     except ValueError:
         return False
-    if not isinstance(body, dict) or body.get("iteration") != 0:
+    if not isinstance(body, dict):
+        return False
+    iteration = body.get("iteration")
+    if type(iteration) is not int or iteration != 0:
         return False
     errors = body.get("serviceErrors")
     return (

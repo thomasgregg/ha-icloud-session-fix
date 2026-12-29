@@ -2,19 +2,29 @@
 
 The baseline is [Apple iCloud in Core 2026.12.4](https://github.com/home-assistant/core/tree/2026.12.4/homeassistant/components/icloud). The component retains the `icloud` domain, config-entry version, platform names, device identifiers, tracker unique IDs and `pyicloud==2026.11.1` dependency. It uses Home Assistant's config flow, verification forms, translated strings and Repairs.
 
+## Beta 2
+
+- If the trusted-device list fails to load, the reauthentication form starts with a blank password. Reopening it or submitting an empty password leaves the active session alone. An existing verification challenge can still open directly.
+- A manual sign-in can retry initialization once for Apple error `-900007` only when the iteration count is the integer `0`. Values such as `false`, `0.0`, `"0"` and `null` do not qualify.
+- The five-minute timer, separate-session option and supported versions are unchanged. See [Upgrade from Beta 1](README.md#upgrade-from-beta-1).
+
 ## Upstream work
 
 | Area | Behaviour | Source |
 | --- | --- | --- |
 | Explicit account lock | Skip the extra session recovery attempt when Apple reports a lock. | [Core #199968](https://github.com/home-assistant/core/pull/199968) |
 | Idle Find My sessions | One Home Assistant timer schedules passive refreshes every five minutes between longer location polls. These requests use `locate=False`. They add network activity without requesting additional location fixes. | [Core #200194](https://github.com/home-assistant/core/pull/200194) |
-| Sign-in initialization | In a manual sign-in, retry initialization once for HTTP 400 with a zero iteration count and the single service error `-900007`. Respect `Retry-After`. The retry adds no password submission or code validation. | [pyicloud #643](https://github.com/timlaing/pyicloud/pull/643) |
+| Sign-in initialization | In a manual sign-in, retry initialization once for HTTP 400 with an integer iteration count of zero and the single service error `-900007`. Respect `Retry-After`. The retry adds no password submission or code validation. | [pyicloud #643](https://github.com/timlaing/pyicloud/pull/643) |
 | Reauthentication | Opening the password form does not submit stored credentials. Home Assistant rejects empty passwords locally and preserves an active trusted-device challenge. You can still switch from SMS to a device code. | [Core #200194](https://github.com/home-assistant/core/pull/200194) · [Beta implementation](custom_components/icloud/config_flow.py) |
 | Separate session recovery (beta only) | Offer separate session storage per affected account and stop automatic sign-in while recovery is pending. | [Recovery](custom_components/icloud/recovery.py) |
 
 The manual sign-in adapter subclasses the pinned library locally. It temporarily reuses the successful sign-in page response on that one client to preserve the continuation header. It does not patch other integrations or install a fork of the library. It relies on a private pyicloud method, which is one reason the supported versions are exact.
 
-The beta uses the [Core session refresh work at 75d0510](https://github.com/home-assistant/core/pull/200194/commits/75d0510e5b546ffe10fa73831872c9c9e5abce85) with adaptations to the December release. The released calendar, reminders, storage sensors and media platforms stay in place. New messages are provided in English and German with Home Assistant's usual translation fallback.
+The beta uses the [Core session refresh work at 810eec4](https://github.com/home-assistant/core/pull/200194/commits/810eec49f0abc175f3cc0fd77112a9e92d23958c) with adaptations to the December release. The released calendar, reminders, storage sensors and media platforms stay in place. New messages are provided in English and German with Home Assistant's usual translation fallback.
+
+## Interpreting test reports
+
+[Session recovery](https://github.com/home-assistant/core/pull/194290) reacts when a request fails. The five-minute refresh aims to keep an idle session usable before the next location poll. [One tester](https://github.com/home-assistant/core/pull/200194#issuecomment-8182093886) enabled pyicloud's own five-minute refresh manually. [Another](https://github.com/home-assistant/core/pull/200194#issuecomment-8182182753) used development code with pending changes. Neither report establishes how an unmodified release behaves under the same conditions. The beta combines several changes, so successful sign-in alone cannot identify which one helped or establish that it prevents account locks.
 
 ## Compatibility
 

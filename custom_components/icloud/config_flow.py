@@ -144,10 +144,7 @@ class IcloudFlowHandler(ConfigFlow, domain=DOMAIN):
             }
         else:
             schema = {
-                probatio.Required(
-                    probatio.Secret(CONF_PASSWORD),
-                    default=user_input.get(CONF_PASSWORD, ""),
-                ): str,
+                probatio.Required(probatio.Secret(CONF_PASSWORD), default=""): str,
             }
 
             if self._storage_key == STORAGE_KEY and self._session_entry is None:
@@ -608,40 +605,33 @@ class IcloudFlowHandler(ConfigFlow, domain=DOMAIN):
         self._session_entry = entry
         self._forced_2fa = account.requires_verification_code
 
-        # If the API is not None, it means the existing entry was successfully authenticated before,
-        # so we can proceed to the reauth_confirm step to trigger 2FA challenge.
-        return await self.async_step_reauth_confirm()
+        # A live session can go straight to its outstanding challenge.
+        return await self._validate_and_create_entry(None, "reauth_confirm")
 
     async def async_step_reauth_confirm(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Initialise re-authentication confirmation.
-
-        Update password for a config entry that can't authenticate (if changed)
-        and trigger 2FA challenge if needed.
-        """
-        # HA also calls this step on GET. Only a form submission may try
-        # credentials. An existing challenge still needs its own native step.
-        if self._session_entry is None:
-            if user_input is None:
-                return self._show_setup_form(step_id="reauth_confirm")
-            if not user_input.get(CONF_PASSWORD):
-                return self._show_setup_form(
-                    errors={CONF_PASSWORD: "invalid_auth"}, step_id="reauth_confirm"
-                )
-            if (
-                user_input.get(recovery.CONF_RECOVER)
-                and self._storage_key == STORAGE_KEY
-            ):
-                entry = self._get_reauth_entry()
-                await recovery.status(self.hass, entry.entry_id).async_save(
-                    {"confirmed": False}
-                )
-                # Cancelling the form must not restart polling the rejected session.
-                await entry.runtime_data.async_shutdown()
-                self._storage_key = recovery.session_key(entry.entry_id)
-                self.api = None
-                self._forced_2fa = False
+        """Only try credentials when the user submits a password."""
+        if user_input is None:
+            return self._show_setup_form(step_id="reauth_confirm")
+        if not user_input.get(CONF_PASSWORD):
+            return self._show_setup_form(
+                errors={CONF_PASSWORD: "invalid_auth"}, step_id="reauth_confirm"
+            )
+        if (
+            self._session_entry is None
+            and self._storage_key == STORAGE_KEY
+            and user_input.get(recovery.CONF_RECOVER)
+        ):
+            entry = self._get_reauth_entry()
+            await recovery.status(self.hass, entry.entry_id).async_save(
+                {"confirmed": False}
+            )
+            # Cancelling the form must not restart polling the rejected session.
+            await entry.runtime_data.async_shutdown()
+            self._storage_key = recovery.session_key(entry.entry_id)
+            self.api = None
+            self._forced_2fa = False
         return await self._validate_and_create_entry(user_input, "reauth_confirm")
 
     def _session_is_current(self) -> bool:
