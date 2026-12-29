@@ -2,6 +2,15 @@
 
 The baseline is [Apple iCloud in Core 2026.12.4](https://github.com/home-assistant/core/tree/2026.12.4/homeassistant/components/icloud). The component retains the `icloud` domain, config-entry version, platform names, device identifiers, tracker unique IDs and `pyicloud==2026.11.1` dependency. It uses Home Assistant's config flow, verification forms, translated strings and Repairs.
 
+## Beta 5
+
+- If Apple reports an account lock during sign-in, a device command or verification, Home Assistant discards the session. Closing the form leaves automatic sign-in paused until the entry reloads or Home Assistant restarts.
+- When several manual updates are waiting behind one verification request, Home Assistant gives the first one a chance to recover. If recovery fails, the remaining updates leave verification to you.
+- A cached device list cannot finish sign-in while an update is waiting to resolve a verification request. The original prompt remains available if Apple rejects the replacement session during login or the first device refresh.
+- If you close a sign-in form after a connection error, passive refresh can resume at the next five-minute check. The original location deadline stays in place.
+
+The library can retry authentication after a session rejection, even during a passive refresh. These changes do not guarantee that Apple will keep an account unlocked.
+
 ## Beta 4
 
 - A location update can leave Apple waiting for two-step verification even when the update returns normally. Home Assistant now asks you to select a trusted device. If Apple also reports two-factor authentication, you get the code form.

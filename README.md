@@ -2,12 +2,12 @@
 
 Temporary sign-in and Find My session fixes for the **built-in Apple iCloud integration** in Home Assistant Core **2026.12.4**.
 
-[Download Beta 4](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-beta.4/icloud-session-fix.zip) · [Release notes and checksum](https://github.com/thomasgregg/ha-icloud-session-fix/releases/tag/v0.1.0-beta.4) · [Upgrade from an earlier beta](#upgrade-from-an-earlier-beta) · [Removal](#removal) · [Changes from Core](CHANGES.md)
+[Download Beta 5](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-beta.5/icloud-session-fix.zip) · [Release notes and checksum](https://github.com/thomasgregg/ha-icloud-session-fix/releases/tag/v0.1.0-beta.5) · [Upgrade from an earlier beta](#upgrade-from-an-earlier-beta) · [Removal](#removal) · [Changes from Core](CHANGES.md)
 
 > [!IMPORTANT]
 > This independent beta takes the place of the built-in integration for **all** Apple iCloud accounts on the installation. It has access to the same credentials, sessions and device data. Remove it before updating Home Assistant. If iCloud already works for you, stay with the built-in integration.
 
-**Already using an earlier beta?** [Upgrade to Beta 4](#upgrade-from-an-earlier-beta). If Apple asks for two-step verification during a location update, Home Assistant now shows the trusted-device picker. If a manual update overlaps a verification request and the replacement session cannot load your devices, the original prompt stays available.
+**Already using an earlier beta?** [Upgrade to Beta 5](#upgrade-from-an-earlier-beta). If Apple reports an account lock, closing the sign-in form keeps automatic sign-in paused for the loaded account. The pause ends when the entry reloads or Home Assistant restarts. Restore access with Apple before signing in again.
 
 ## When it may help
 
@@ -42,7 +42,7 @@ This beta is a modified version of Home Assistant’s built-in Apple iCloud inte
 
 1. Confirm that you are running **Home Assistant Core 2026.12.4**. Make a backup and check that you can access your configuration folder even if Home Assistant cannot start.
 2. Check your configuration folder for `custom_components/icloud`. **If it already exists, stop.** Do not overwrite or merge it with this beta.
-3. [Download icloud-session-fix.zip](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-beta.4/icloud-session-fix.zip). Extract the ZIP on your computer and open the `custom_components` folder inside it.
+3. [Download icloud-session-fix.zip](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-beta.5/icloud-session-fix.zip). Extract the ZIP on your computer and open the `custom_components` folder inside it.
 4. Copy only the `icloud` folder into `custom_components` in your Home Assistant configuration folder. Create `custom_components` if needed. If your configuration folder is `/config`, you should now have `/config/custom_components/icloud/manifest.json`.
 5. Restart Home Assistant. Keep your existing accounts under **Settings → Devices & services → Apple iCloud**. If prompted, [sign in again](#signing-in-again).
 
@@ -56,11 +56,11 @@ Use the release ZIP for manual installation. Marketplace can block uninstall whi
 
 ## Upgrade from an earlier beta
 
-Use these steps only if the existing folder came from this project's Beta 1, 2 or 3 and you are still on **Core 2026.12.4**.
+Use these steps only if the existing folder came from this project's Beta 1, 2, 3 or 4 and you are still on **Core 2026.12.4**.
 
-1. Make a backup and extract the [Beta 4 ZIP](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-beta.4/icloud-session-fix.zip) outside your configuration folder.
+1. Make a backup and extract the [Beta 5 ZIP](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-beta.5/icloud-session-fix.zip) outside your configuration folder.
 2. Move the entire existing `custom_components/icloud` folder outside `custom_components`. Copy the extracted `icloud` folder into its place. Do not merge the folders. Leave your accounts and `.storage` files alone.
-3. Check that `custom_components/icloud/manifest.json` shows `0.1.0b4`, then restart Home Assistant. Check your trackers and wait for a fresh location update before relying on presence automations.
+3. Check that `custom_components/icloud/manifest.json` shows `0.1.0b5`, then restart Home Assistant. Check your trackers and wait for a fresh location update before relying on presence automations.
 
 If you need to return to the built-in integration, follow [Removal](#removal).
 
