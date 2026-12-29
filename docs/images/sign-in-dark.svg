@@ -1,6 +1,6 @@
 <svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 276" width="912" height="276" role="img" aria-labelledby="title description">
   <title id="title">When Apple refuses the first sign-in request</title>
-  <desc id="description">For a specific error with code -900007, sign-in stops in Core 2026.12.4. RC3 retries the opening request once. If Apple accepts it, sign-in continues. If Apple refuses again, RC3 stops.</desc>
+  <desc id="description">For a specific error with code -900007, sign-in stops in Core 2026.12.4. iCloud Session Fix retries the opening request once. If Apple accepts it, sign-in continues. If Apple refuses again, the retry stops.</desc>
   <defs>
     <g id="signin">
       <circle r="20" fill="#126d99"/>
@@ -34,7 +34,7 @@
   <text font-family="Arial, Helvetica, sans-serif" fill="#e6edf3" font-weight="600" font-size="20" x="672" y="89" text-anchor="start">Sign-in stops</text>
   <path stroke="#334354" d="M30 127H882"/>
   <text font-family="Arial, Helvetica, sans-serif" fill="#e6edf3" font-weight="600" font-size="21" x="30" y="164">iCloud Session Fix</text>
-  <text font-family="Arial, Helvetica, sans-serif" fill="#b1c3d6" font-size="17" x="30" y="189">RC3</text>
+  <text font-family="Arial, Helvetica, sans-serif" fill="#b1c3d6" font-size="17" x="30" y="189">Custom integration</text>
   <path stroke="#418d88" d="M272 170H640" fill="none" stroke-width="3"/>
   <use xlink:href="#signin" x="272" y="170"/>
   <use xlink:href="#refusal" x="460" y="170"/>
@@ -42,5 +42,5 @@
   <use xlink:href="#refresh" x="640" y="170"/>
   <text font-family="Arial, Helvetica, sans-serif" fill="#e6edf3" font-weight="600" font-size="20" x="672" y="177" text-anchor="start">One automatic retry</text>
   <path stroke="#334354" d="M30 213H882"/>
-  <text font-family="Arial, Helvetica, sans-serif" fill="#e6edf3" font-size="19" x="456" y="250" text-anchor="middle">If Apple accepts the retry, sign-in continues. If Apple refuses again, RC3 stops.</text>
+  <text font-family="Arial, Helvetica, sans-serif" fill="#e6edf3" font-size="19" x="456" y="250" text-anchor="middle">If Apple accepts, sign-in continues. If Apple refuses again, there’s no further retry.</text>
 </svg>

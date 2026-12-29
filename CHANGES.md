@@ -2,6 +2,10 @@
 
 The baseline is [Apple iCloud in Core 2026.12.4](https://github.com/home-assistant/core/tree/2026.12.4/homeassistant/components/icloud). The component retains the `icloud` domain, config-entry version, platform names, device identifiers, tracker unique IDs and `pyicloud==2026.11.1` dependency. It uses Home Assistant's config flow, verification forms, translated strings and Repairs.
 
+## 1.0.0
+
+First stable release for compatible Home Assistant Core 2026.12.x installations. It includes the sign-in retry, verification fixes, five-minute Find My session refresh and update warnings. The packaged integration is unchanged from the last release candidate apart from its version. Existing entries and session files require no migration.
+
 ## Release candidate 3 (0.1.0rc3)
 
 - Accept stable December 2026 patches automatically. Use the same rule for setup and Supervisor update warnings.
