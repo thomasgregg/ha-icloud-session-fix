@@ -2,11 +2,19 @@
 
 The baseline is [Apple iCloud in Core 2026.12.4](https://github.com/home-assistant/core/tree/2026.12.4/homeassistant/components/icloud). The component retains the `icloud` domain, config-entry version, platform names, device identifiers, tracker unique IDs and `pyicloud==2026.11.1` dependency. It uses Home Assistant's config flow, verification forms, translated strings and Repairs.
 
+## Beta 3
+
+- After Apple accepts a code, a failed device lookup could reopen the initial setup form with the account credentials filled in. The [Core follow-up](https://github.com/thomasgregg/core/commit/809864c64408292445bb9d2a93ab7508ff3715a2) resumes reauthentication with a blank password. Initial setup is unchanged.
+- The existing entry stays untouched until the lookup succeeds. Opening the form or submitting an empty password does not retry the lookup. Entering the same password can reuse the verified session.
+- Tests cover a replacement password, a challenge on an active session and the optional separate session. The last case also checks that automatic sign-in stays paused until recovery succeeds.
+
+[Upgrade from Beta 1 or 2](README.md#upgrade-from-beta-1-or-2) on Core 2026.12.4 only.
+
 ## Beta 2
 
 - If the trusted-device list fails to load, the reauthentication form starts with a blank password. Reopening it or submitting an empty password leaves the active session alone. An existing verification challenge can still open directly.
 - A manual sign-in can retry initialization once for Apple error `-900007` only when the iteration count is the integer `0`. Values such as `false`, `0.0`, `"0"` and `null` do not qualify.
-- The five-minute timer, separate-session option and supported versions are unchanged. See [Upgrade from Beta 1](README.md#upgrade-from-beta-1).
+- The five-minute timer, separate-session option and supported versions are unchanged.
 
 ## Upstream work
 

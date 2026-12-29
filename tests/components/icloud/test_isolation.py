@@ -2,12 +2,12 @@
 
 from datetime import timedelta
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import PropertyMock, patch
 
 import pytest
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_PASSWORD
-from pyicloud.exceptions import PyiCloudFailedLoginException
+from pyicloud.exceptions import PyiCloudFailedLoginException, PyiCloudServiceUnavailable
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 
 from custom_components.icloud import recovery as local
@@ -77,8 +77,10 @@ async def test_no_login_on_start_or_failed_reauth(hass, freezer):
         manual.assert_called_once()
 
 
-@pytest.mark.parametrize("mfa", [False, True])
-async def test_login_then_poll(hass, freezer, mock_icloud_service, mfa):
+@pytest.mark.parametrize(
+    ("mfa", "outage"), [(False, False), (True, False), (True, True)]
+)
+async def test_login_then_poll(hass, freezer, mock_icloud_service, mfa, outage):
     with patch("custom_components.icloud.config_flow.ManualSignIn") as manual:
         entry, flow = await blocked(hass)
         manual.assert_not_called()
@@ -86,7 +88,13 @@ async def test_login_then_poll(hass, freezer, mock_icloud_service, mfa):
         api = manual.return_value
         api.requires_2fa = mfa
         api.requires_2sa = False
-        api.devices = mock_icloud_service.return_value.devices
+        devices = mock_icloud_service.return_value.devices
+        if outage:
+            type(api).devices = PropertyMock(
+                side_effect=[PyiCloudServiceUnavailable("offline"), devices]
+            )
+        else:
+            api.devices = devices
         mock_icloud_service.return_value.requires_2sa = False
         result = await hass.config_entries.flow.async_configure(
             flow, user_input={CONF_PASSWORD: PASSWORD_2}
@@ -110,6 +118,18 @@ async def test_login_then_poll(hass, freezer, mock_icloud_service, mfa):
                     CONF_REQUEST_NEW_CODE: False,
                     CONF_CODE_FROM_APPLE_DEVICE: True,
                 },
+            )
+        if outage:
+            assert result["step_id"] == "reauth_confirm"
+            assert result["errors"] == {"base": "cannot_connect"}
+            assert result["data_schema"]({}) == {CONF_PASSWORD: ""}
+            assert entry.data == MOCK_CONFIG
+            assert await local.status(hass, entry.entry_id).async_load() == {
+                "confirmed": False
+            }
+            mock_icloud_service.assert_not_called()
+            result = await hass.config_entries.flow.async_configure(
+                flow, user_input={CONF_PASSWORD: PASSWORD_2}
             )
         await hass.async_block_till_done(wait_background_tasks=True)
         if mfa:

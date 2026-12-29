@@ -2,12 +2,12 @@
 
 Temporary sign-in and Find My session fixes for the **built-in Apple iCloud integration** in Home Assistant Core **2026.12.4**.
 
-[Download Beta 2](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-beta.2/icloud-session-fix.zip) · [Release notes and checksum](https://github.com/thomasgregg/ha-icloud-session-fix/releases/tag/v0.1.0-beta.2) · [Upgrade from Beta 1](#upgrade-from-beta-1) · [Removal](#removal) · [Changes from Core](CHANGES.md)
+[Download Beta 3](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-beta.3/icloud-session-fix.zip) · [Release notes and checksum](https://github.com/thomasgregg/ha-icloud-session-fix/releases/tag/v0.1.0-beta.3) · [Upgrade from Beta 1 or 2](#upgrade-from-beta-1-or-2) · [Removal](#removal) · [Changes from Core](CHANGES.md)
 
 > [!IMPORTANT]
 > This independent beta takes the place of the built-in integration for **all** Apple iCloud accounts on the installation. It has access to the same credentials, sessions and device data. Remove it before updating Home Assistant. If iCloud already works for you, stay with the built-in integration.
 
-**Already using Beta 1?** [Upgrade to Beta 2](#upgrade-from-beta-1). If Home Assistant couldn’t load the list of trusted devices, the retry form could reuse your saved password. Beta 2 leaves the field blank and waits for you to enter a password. It also narrows when a failed sign-in can retry.
+**Already using Beta 1 or 2?** [Upgrade to Beta 3](#upgrade-from-beta-1-or-2). If Apple accepts your code but Home Assistant cannot load your devices, earlier versions could reopen initial setup with the password filled in. Beta 3 keeps you on the existing account’s sign-in form with a blank password.
 
 ## When it may help
 
@@ -28,7 +28,7 @@ This beta brings fixes from three upstream pull requests to Core 2026.12.4. Stat
 | [Home Assistant Core #200194](https://github.com/home-assistant/core/pull/200194) | **Open** | Refresh idle Find My sessions between polls without requesting a location. Opening the password form or submitting an empty password no longer triggers sign-in. You can use the code Apple already sent to your trusted device. |
 | [pyicloud #643](https://github.com/timlaing/pyicloud/pull/643) | **Open** | Retry sign-in initialization once for Apple error `-900007`, before Apple checks the password. |
 
-The only recovery workaround unique to this beta is the option to [use a separate session for one account](#signing-in-again). A merged pull request can take time to reach a Home Assistant release.
+The [post-verification fix](https://github.com/thomasgregg/core/commit/809864c64408292445bb9d2a93ab7508ff3715a2) is on a separate Core fork branch. It is included in Beta 3. This beta also lets you [use a separate session for one account](#signing-in-again). A merged pull request can take time to reach a Home Assistant release.
 
 ## What you are installing
 
@@ -42,7 +42,7 @@ This beta is a modified version of Home Assistant’s built-in Apple iCloud inte
 
 1. Confirm that you are running **Home Assistant Core 2026.12.4**. Make a backup and check that you can access your configuration folder even if Home Assistant cannot start.
 2. Check your configuration folder for `custom_components/icloud`. **If it already exists, stop.** Do not overwrite or merge it with this beta.
-3. [Download icloud-session-fix.zip](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-beta.2/icloud-session-fix.zip). Extract the ZIP on your computer and open the `custom_components` folder inside it.
+3. [Download icloud-session-fix.zip](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-beta.3/icloud-session-fix.zip). Extract the ZIP on your computer and open the `custom_components` folder inside it.
 4. Copy only the `icloud` folder into `custom_components` in your Home Assistant configuration folder. Create `custom_components` if needed. If your configuration folder is `/config`, you should now have `/config/custom_components/icloud/manifest.json`.
 5. Restart Home Assistant. Keep your existing accounts under **Settings → Devices & services → Apple iCloud**. If prompted, [sign in again](#signing-in-again).
 
@@ -50,19 +50,23 @@ Check your trackers and their assignments under **People**. Wait for the first l
 
 Use the release ZIP for manual installation. Marketplace can block uninstall while iCloud entries exist. Choosing **Delete and uninstall** would remove the setups you want to keep. See [Home Assistant’s Marketplace documentation](https://www.home-assistant.io/integrations/marketplace/#uninstalling-a-repository).
 
-## Upgrade from Beta 1
+<a id="upgrade-from-beta-1"></a>
 
-Use these steps only if the existing folder came from this project's Beta 1 and you are still on **Core 2026.12.4**.
+## Upgrade from Beta 1 or 2
 
-1. Make a backup and extract the [Beta 2 ZIP](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-beta.2/icloud-session-fix.zip) outside your configuration folder.
-2. Move the entire Beta 1 `custom_components/icloud` folder outside `custom_components`. Copy the extracted `icloud` folder into its place. Do not merge the folders. Leave your accounts and `.storage` files alone.
-3. Check that `custom_components/icloud/manifest.json` shows `0.1.0b2`, then restart Home Assistant. Check your trackers and wait for a fresh location update before relying on presence automations.
+Use these steps only if the existing folder came from this project's Beta 1 or Beta 2 and you are still on **Core 2026.12.4**.
+
+1. Make a backup and extract the [Beta 3 ZIP](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-beta.3/icloud-session-fix.zip) outside your configuration folder.
+2. Move the entire existing `custom_components/icloud` folder outside `custom_components`. Copy the extracted `icloud` folder into its place. Do not merge the folders. Leave your accounts and `.storage` files alone.
+3. Check that `custom_components/icloud/manifest.json` shows `0.1.0b3`, then restart Home Assistant. Check your trackers and wait for a fresh location update before relying on presence automations.
 
 If you need to return to the built-in integration, follow [Removal](#removal).
 
 ## Signing in again
 
 Follow Home Assistant's usual reauthentication prompt. If it opens directly on the verification step, use the code Apple already sent. Select the corresponding delivery method for a trusted device or SMS.
+
+If the device list fails to load after verification, wait for the connection to recover. Enter your password again to retry. If the verified session is still valid, Home Assistant can use it without requesting another code.
 
 If the saved session is causing problems, select **Use a separate session for this account** on the reauthentication password form. It is off by default. Opening the form does not submit the stored password. Selecting the option and submitting a nonempty password starts recovery for that account alone.
 

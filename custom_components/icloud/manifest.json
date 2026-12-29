@@ -26,6 +26,6 @@
   "requirements": [
     "pyicloud==2026.11.1"
   ],
-  "version": "0.1.0b2",
+  "version": "0.1.0b3",
   "issue_tracker": "https://github.com/thomasgregg/ha-icloud-session-fix/issues"
 }

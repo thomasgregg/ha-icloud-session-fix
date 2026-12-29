@@ -1303,6 +1303,91 @@ async def test_password_update(hass: HomeAssistant) -> None:
     assert config_entry.data[CONF_PASSWORD] == PASSWORD_2
 
 
+async def test_reauth_device_failure_after_verification(
+    hass: HomeAssistant, service_2fa: MagicMock
+) -> None:
+    """A failed device read after verification must stay in reauthentication."""
+    entry = MockConfigEntry(domain=DOMAIN, data=MOCK_CONFIG, unique_id=USERNAME)
+    entry.add_to_hass(hass)
+    entry.runtime_data = MagicMock(api=None)
+    service = service_2fa.return_value
+    service.two_factor_delivery_method = "trusted_device"
+    _accept_2fa_code(service)
+    type(service).devices = PropertyMock(
+        side_effect=[PyiCloudServiceUnavailable("offline"), [MagicMock()]]
+    )
+
+    flow = await entry.start_reauth_flow(hass)
+    flow_id = flow["flow_id"]
+    result = await hass.config_entries.flow.async_configure(
+        flow_id, {CONF_PASSWORD: PASSWORD_2}
+    )
+    assert result["step_id"] == "verification_code"
+    result = await hass.config_entries.flow.async_configure(
+        flow_id, {CONF_VERIFICATION_CODE: "123456"}
+    )
+    assert result["step_id"] == "reauth_confirm"
+    assert result["errors"] == {"base": "cannot_connect"}
+    assert result["data_schema"]({})[CONF_PASSWORD] == ""
+    assert CONF_USERNAME not in result["data_schema"]({})
+    assert entry.data == MOCK_CONFIG
+
+    result = await hass.config_entries.flow.async_configure(
+        flow_id, {CONF_PASSWORD: PASSWORD_2}
+    )
+    assert result["reason"] == "reauth_successful"
+    assert entry.data[CONF_PASSWORD] == PASSWORD_2
+    service_2fa.assert_called_once()
+    service.validate_2fa_code.assert_called_once_with("123456")
+
+
+async def test_reauth_live_session_after_verified_device_outage(
+    hass: HomeAssistant,
+) -> None:
+    """An SMS challenge on a running account can survive a device outage."""
+    service = MagicMock(
+        requires_2fa=True, requires_2sa=False, two_factor_delivery_method="sms"
+    )
+    _accept_2fa_code(service)
+    reads = PropertyMock(
+        side_effect=[PyiCloudAPIResponseException("offline", 503), [MagicMock()]]
+    )
+    type(service).devices = reads
+    entry = MockConfigEntry(domain=DOMAIN, data=MOCK_CONFIG, unique_id=USERNAME)
+    entry.add_to_hass(hass)
+    entry.runtime_data = MagicMock(
+        api=service,
+        requires_verification_code=False,
+        async_run_find_my_job=hass.async_add_executor_job,
+    )
+    flow = await entry.start_reauth_flow(hass)
+    assert flow["step_id"] == "verification_code"
+    flow_id = flow["flow_id"]
+    result = await hass.config_entries.flow.async_configure(
+        flow_id, {CONF_VERIFICATION_CODE: "123456", CONF_CODE_FROM_APPLE_DEVICE: False}
+    )
+    assert result["step_id"] == "reauth_confirm"
+    assert result["errors"] == {"base": "cannot_connect"}
+    assert result["data_schema"]({}) == {CONF_PASSWORD: ""}
+
+    for data in (None, {}, {CONF_PASSWORD: ""}):
+        reopened = await hass.config_entries.flow.async_configure(flow_id, data)
+        assert reopened["step_id"] == "reauth_confirm"
+        assert reopened["data_schema"]({}) == {CONF_PASSWORD: ""}
+        if data is not None:
+            assert reopened["errors"] == {CONF_PASSWORD: "invalid_auth"}
+    reads.assert_called_once_with()
+    assert entry.data == MOCK_CONFIG
+
+    result = await hass.config_entries.flow.async_configure(
+        flow_id, {CONF_PASSWORD: PASSWORD}
+    )
+    assert result["reason"] == "reauth_successful"
+    assert reads.call_count == 2
+    service.validate_2fa_code.assert_called_once_with("123456")
+    service.request_2fa_code.assert_not_called()
+
+
 async def test_password_update_wrong_password(
     hass: HomeAssistant, service_password_update_failed: MagicMock
 ) -> None:
