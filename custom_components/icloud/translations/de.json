@@ -4,7 +4,7 @@
             "already_configured": "Konto ist bereits konfiguriert",
             "no_device": "Auf keinem deiner Geräte ist „Wo ist?“ aktiviert",
             "reauth_successful": "Die erneute Authentifizierung war erfolgreich",
-            "session_fix_unsupported": "Diese Version von Home Assistant wird nicht unterstützt. Entferne iCloud Session Fix und starte Home Assistant neu."
+            "session_fix_unsupported": "iCloud Session Fix ist mit dieser Installation nicht kompatibel. Weitere Hinweise findest du unter Reparaturen."
         },
         "error": {
             "accept_terms_failed": "Die aktualisierten Nutzungsbedingungen wurden nicht akzeptiert.",
@@ -285,12 +285,16 @@
     },
     "issues": {
         "session_fix_active": {
-            "title": "iCloud Session Fix vor dem nächsten Update entfernen",
-            "description": "Diese vorübergehende Version ersetzt Apple iCloud in Home Assistant {version}. Verschiebe vor dem Update nur den Ordner `custom_components/icloud` aus `custom_components` heraus und starte Home Assistant neu. Behalte deine iCloud-Einträge."
+            "title": "iCloud Session Fix vor dem Update auf {version} prüfen",
+            "description": "Diese Version unterstützt nur stabile Ausgaben von Home Assistant 2026.12.x. Unter {version} wird iCloud nicht eingerichtet. Installiere vor dem Update eine kompatible Version oder verschiebe `custom_components/icloud` aus `custom_components` heraus und starte Home Assistant neu. Behalte deine iCloud-Einträge."
         },
         "session_fix_unsupported": {
             "title": "iCloud Session Fix ist nicht kompatibel",
             "description": "Die Anmeldung ist in Home Assistant {version} pausiert. Verschiebe den Ordner `custom_components/icloud` aus `custom_components` heraus. Behalte die iCloud-Einträge und starte Home Assistant neu."
+        },
+        "session_fix_dependencies": {
+            "title": "Kompatibilitätsprüfung für iCloud Session Fix fehlgeschlagen",
+            "description": "Unter Home Assistant {version} konnten die benötigte pyicloud-Version oder die Schnittstellen nicht bestätigt werden. Die Anmeldung ist pausiert. Verschiebe den Ordner `custom_components/icloud` aus `custom_components` heraus. Behalte die iCloud-Einträge und starte Home Assistant neu."
         }
     }
 }

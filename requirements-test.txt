@@ -2,3 +2,8 @@ homeassistant==2026.12.4
 pyicloud==2026.11.1
 pytest-homeassistant==2026.12.4
 ruff==0.17.8
+# Session fixtures on 2026.12.0 through .3 import these without the bluetooth extra.
+# Use the same versions that 2026.12.4 pins for its test helpers.
+bluetooth-adapters==2.4.0
+bluetooth-auto-recovery==1.6.4
+habluetooth==7.2.1

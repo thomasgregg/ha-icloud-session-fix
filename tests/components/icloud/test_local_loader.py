@@ -1,18 +1,24 @@
+import json
 from importlib.metadata import version
+from importlib.resources import files
 
 from homeassistant import loader
 from homeassistant.const import __version__
 
-from custom_components.icloud import account
+from custom_components.icloud import account, compatibility
 
 
 async def test_real_override(hass):
     integration = await loader.async_get_integration(hass, "icloud")
-    assert __version__ == "2026.12.4"
+    assert compatibility.is_supported_release(__version__)
+    assert version("pytest-homeassistant") == __version__
+    assert await compatibility.async_check_version(hass)
+    native = files("homeassistant.components").joinpath("icloud/manifest.json")
+    assert json.loads(native.read_text())["requirements"] == ["pyicloud==2026.11.1"]
     assert version("pyicloud") == "2026.11.1"
     assert not integration.is_built_in
     assert integration.pkg_path == "custom_components.icloud"
-    assert str(integration.version) == "0.1.0b5"
+    assert str(integration.version) == "0.1.0rc3"
     component = await integration.async_get_component()
     assert component.IcloudAccount is account.IcloudAccount
     print("Verified override", integration.pkg_path, __version__, version("pyicloud"))

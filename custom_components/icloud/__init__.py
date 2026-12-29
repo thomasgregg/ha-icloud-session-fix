@@ -11,7 +11,7 @@ from homeassistant.helpers.typing import ConfigType
 
 from . import recovery
 from .account import IcloudAccount, IcloudConfigEntry
-from .compatibility import async_check_version
+from .compatibility import async_check_version, async_watch_core_update
 from .const import (
     CONF_GPS_ACCURACY_THRESHOLD,
     CONF_MAX_INTERVAL,
@@ -34,9 +34,10 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Set up iCloud integration."""
 
-    if not async_check_version(hass):
+    if not await async_check_version(hass):
         return False
 
+    async_watch_core_update(hass)
     async_setup_services(hass)
     async_setup_mediasource(hass)
     return True

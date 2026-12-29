@@ -4,7 +4,7 @@
             "already_configured": "Account is already configured",
             "no_device": "None of your devices have \"Find My\" activated",
             "reauth_successful": "Re-authentication was successful",
-            "session_fix_unsupported": "This Home Assistant version is unsupported. Remove iCloud Session Fix and restart Home Assistant."
+            "session_fix_unsupported": "iCloud Session Fix is incompatible with this installation. See Repairs for details."
         },
         "error": {
             "accept_terms_failed": "Failed to accept the updated terms of service",
@@ -285,12 +285,16 @@
     },
     "issues": {
         "session_fix_active": {
-            "title": "Remove iCloud Session Fix before updating Home Assistant",
-            "description": "This temporary version replaces Apple iCloud in Home Assistant {version}. Before upgrading, move only the `custom_components/icloud` folder outside `custom_components`, then restart Home Assistant. Keep your iCloud entries."
+            "title": "Check iCloud Session Fix before updating to {version}",
+            "description": "This build only runs on stable Home Assistant 2026.12.x releases. It will stop iCloud setup on {version}. Install a compatible build or move `custom_components/icloud` outside `custom_components` and restart Home Assistant before updating. Keep your iCloud entries."
         },
         "session_fix_unsupported": {
             "title": "iCloud Session Fix is incompatible",
             "description": "Sign-in is paused on Home Assistant {version}. Move the `custom_components/icloud` folder outside `custom_components`. Keep your iCloud entries and restart Home Assistant."
+        },
+        "session_fix_dependencies": {
+            "title": "iCloud Session Fix failed its compatibility check",
+            "description": "On Home Assistant {version}, the required pyicloud version or interfaces could not be verified. Sign-in is paused. Move the `custom_components/icloud` folder outside `custom_components`. Keep your iCloud entries and restart Home Assistant."
         }
     }
 }

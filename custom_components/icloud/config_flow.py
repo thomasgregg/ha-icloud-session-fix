@@ -1,5 +1,6 @@
 """Config flow to configure the iCloud integration."""
 
+import asyncio
 import logging
 import os
 from collections.abc import Callable, Mapping
@@ -16,6 +17,7 @@ from homeassistant.config_entries import (
 from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import callback
 from homeassistant.helpers.storage import Store
+from homeassistant.util.async_ import wait_shared_future
 from pyicloud import PyiCloudService
 from pyicloud import exceptions as pyicloud_exceptions
 from pyicloud.exceptions import (
@@ -91,6 +93,7 @@ class IcloudFlowHandler(ConfigFlow, domain=DOMAIN):
         self.api = None
         self._session_entry: IcloudConfigEntry | None = None
         self._reauth_account: IcloudAccount | None = None
+        self._reauth_task: asyncio.Task[ConfigFlowResult] | None = None
         self._account_locked = False
         self._storage_key = STORAGE_KEY
         self._username = None
@@ -564,7 +567,7 @@ class IcloudFlowHandler(ConfigFlow, domain=DOMAIN):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Handle a flow initiated by the user."""
-        if not async_check_version(self.hass):
+        if not await async_check_version(self.hass):
             return self.async_abort(reason="session_fix_unsupported")
         errors: dict[str, str] = {}
 
@@ -582,7 +585,7 @@ class IcloudFlowHandler(ConfigFlow, domain=DOMAIN):
         self, entry_data: Mapping[str, Any]
     ) -> ConfigFlowResult:
         """Initialise re-authentication."""
-        if not async_check_version(self.hass):
+        if not await async_check_version(self.hass):
             return self.async_abort(reason="session_fix_unsupported")
         # Store existing entry data so it can be used later and set unique ID
         # so existing config entry can be updated.
@@ -620,6 +623,22 @@ class IcloudFlowHandler(ConfigFlow, domain=DOMAIN):
             return self._show_setup_form(
                 errors={CONF_PASSWORD: "invalid_auth"}, step_id="reauth_confirm"
             )
+        # Duplicate submissions share the first login. Only its owner may
+        # change credentials or start recovery in a separate session.
+        if self._reauth_task is not None:
+            return await wait_shared_future(self._reauth_task)
+        self._reauth_task = self.hass.async_create_task(
+            self._async_submit_reauth(user_input)
+        )
+        try:
+            return await self._reauth_task
+        finally:
+            self._reauth_task = None
+
+    async def _async_submit_reauth(
+        self, user_input: dict[str, Any]
+    ) -> ConfigFlowResult:
+        """Apply the recovery choice and sign in once for this submission."""
         if (
             self._session_entry is None
             and self._storage_key == STORAGE_KEY
