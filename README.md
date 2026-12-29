@@ -76,7 +76,7 @@ The ZIP contains a modified copy of Home Assistant’s Apple iCloud integration.
 
 **[Download iCloud Session Fix RC3 (ZIP)](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-rc.3/icloud-session-fix.zip)** · [Release notes and checksum](https://github.com/thomasgregg/ha-icloud-session-fix/releases/tag/v0.1.0-rc.3)
 
-1. Confirm that you are running a [supported Core version](#compatibility). Make a backup and check that you can access your configuration folder even if Home Assistant cannot start.
+1. Confirm that you are running a [supported Core version](#compatibility). Make a backup and check that you can access your configuration folder.
 2. Check your configuration folder for `custom_components/icloud`. **If it already exists, stop.** Do not merge or overwrite another custom integration.
 3. Extract `icloud-session-fix.zip` on your computer and open the `custom_components` folder inside it. Skip GitHub’s source code archives.
 4. Copy only the `icloud` folder into `custom_components` in your Home Assistant configuration folder. Create `custom_components` if needed. If your configuration folder is `/config`, open `/config/custom_components/icloud/manifest.json` and confirm that `version` is `0.1.0rc3`.
@@ -110,7 +110,7 @@ Stop retrying if Apple reports a lock, declines the start of sign-in twice or ke
 
 ## Update warnings and recovery
 
-**Already updated and iCloud won’t load?** [Restore the built-in integration](#removal) on your current Core version. A compatibility error alone is no reason to reset your Apple password or downgrade Home Assistant. [If the dashboard won’t open, start here.](#if-the-dashboard-wont-open)
+**Already updated and iCloud won’t load?** [Restore the built-in integration](#removal) on your current Core version. A compatibility error alone is no reason to reset your Apple password or downgrade Home Assistant.
 
 Home Assistant loads this project’s copy of iCloud first, even after a Core update. If that copy is incompatible, RC3 stops before signing in. Home Assistant does not automatically fall back to its built-in copy.
 
@@ -141,19 +141,13 @@ Use these steps before leaving the stable December series or if you already upda
 > [!IMPORTANT]
 > Keep the Apple iCloud entries in **Settings → Devices & services**. Leave `.storage` and all session files untouched. Do not select **Delete and uninstall** or remove the entire `custom_components` folder.
 
-1. Keep your last working backup. If Home Assistant is accessible, make a fresh backup too. [Find your configuration directory](https://www.home-assistant.io/docs/configuration/#to-find-the-configuration-directory) under **Settings → System → Repairs → ⋮ → System information**. It contains `configuration.yaml`.
+1. Keep your last working backup. Make a fresh backup too. [Find your configuration directory](https://www.home-assistant.io/docs/configuration/#to-find-the-configuration-directory) under **Settings → System → Repairs → ⋮ → System information**. It contains `configuration.yaml`.
 2. With your file editor or file share, move **only this project’s** `custom_components/icloud` folder completely outside `custom_components`. For example, move `/config/custom_components/icloud` to `/config/icloud-rc3-disabled` if that destination is unused. Confirm the original path is gone. Renaming the folder inside `custom_components` is insufficient.
 3. [Restart Home Assistant](https://www.home-assistant.io/common-tasks/general/restarting/) from **Settings → System → power icon → Restart Home Assistant**. Reloading the iCloud entry alone will keep the old code in memory.
 4. Open **Settings → Devices & services → Apple iCloud**. Check the existing accounts. If prompted, complete the built-in sign-in flow. If you used **Use a separate session for this account**, the built-in integration returns to its original session files and may ask you to verify again. Do not copy session files between folders.
 5. Check that the compatibility repair has cleared, the original trackers are available and their assignments under **People** are correct. Wait for a fresh location update before relying on presence automations. If you removed RC3 ahead of a Core update, you can now proceed with that update.
 
 **If iCloud still fails**, confirm the original folder is gone from the active configuration directory and check **Settings → System → Logs** for iCloud errors. If Apple reports a lock or repeatedly asks for codes, stop retrying and [restore access with Apple](https://support.apple.com/en-us/102640). Removing RC3 cannot reverse a password change or unlock an account. See [storage and cleanup](CHANGES.md#storage-and-cleanup) for details about unused recovery files.
-
-### If the dashboard won't open
-
-Use an existing file share, terminal or host access to move the folder as described in step 2. On Home Assistant Container, use the host folder mounted at `/config`. Restart Home Assistant using your normal host controls, then resume at step 4.
-
-To start with custom integrations disabled, follow [Home Assistant’s safe mode guide](https://www.home-assistant.io/docs/troubleshooting_general/#restarting-home-assistant-in-safe-mode). On Home Assistant OS with the Home Assistant CLI available, run `ha core restart --safe-mode`. Safe mode disables **all** custom integrations temporarily. Move the override out of `custom_components` if it is still there, then restart normally and verify the existing accounts and trackers. If you have no file or console access, recover that access first. Use a [backup restore](https://www.home-assistant.io/common-tasks/general/backups/) only as a last resort. It can undo newer changes and bring back the override if the backup included it.
 
 ## Upstream pull requests
 
