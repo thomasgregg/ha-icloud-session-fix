@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**A temporary fix for repeated Apple sign-in prompts and iPhone trackers that stop updating.**
+**A temporary fix for failed iCloud sign-ins and repeated verification prompts in Home Assistant.**
 
 [![Release candidate 3](https://img.shields.io/badge/release-0.1.0rc3-0969da)](https://github.com/thomasgregg/ha-icloud-session-fix/releases/tag/v0.1.0-rc.3)
 [![Home Assistant Core 2026.12.x](https://img.shields.io/badge/Home%20Assistant-2026.12.x-03a9f4)](#compatibility)
@@ -15,14 +15,28 @@
 
 </div>
 
-You sign in to iCloud, approve the request on your iPhone and everything works. A few hours later, Home Assistant asks you to sign in again. Until you do, your tracker may still show you at home after you’ve left.
+**You can’t sign in at all.** Your Apple Account works on iCloud.com, but Home Assistant won’t let you finish adding it. You may never reach the verification step. This can also happen when Home Assistant asks you to reconnect an existing account.
 
-[Some users started seeing this after upgrading from Core 2026.10.4 to 2026.11.0](https://github.com/home-assistant/core/issues/190817) in November 2026. [Reports continued in December](https://github.com/home-assistant/core/issues/199435). This project gives affected users a way to keep the Apple connection active while the built-in integration catches up.
+**You sign in, but it doesn’t last.** You approve the request on your iPhone, and a few hours later Home Assistant asks you to do it all over again. While it waits, your tracker may still show you at home after you’ve left.
+
+iCloud Session Fix temporarily replaces the built-in integration. It retries one specific sign-in failure **before Apple checks your password**. Once you’re signed in, it helps keep Find My connected **without requesting extra locations**.
 
 > [!IMPORTANT]
 > **If the built-in integration works for you, keep using it.** This community release candidate replaces Apple iCloud for **all accounts** on your installation. It has access to their credentials, sessions and device data. It cannot unlock an Apple Account, and we don’t yet know whether it prevents account locks.
 
 ## How it works
+
+### When you can’t sign in
+
+Apple can reject the very first step of sign-in, before it checks your password or sends a verification code. One such error, `-900007`, was [reported on November 20, 2026](https://github.com/timlaing/pyicloud/issues/544). It can occur during initial setup or when signing back in.
+
+For that specific response, RC3 automatically repeats the initial request **once**. It does not resubmit your password or a verification code. If Apple refuses again, RC3 stops. If Apple reports a locked account, [restore access with Apple](https://support.apple.com/en-us/102640) before trying again.
+
+[Why the built-in integration still needs this fix](#upstream-pull-requests) · [How to finish setup](#installation)
+
+### When you keep getting signed out
+
+[Some users reported repeated prompts after updating from Core 2026.10.4 to 2026.11.0](https://github.com/home-assistant/core/issues/190817) in November 2026. [Reports continued in December](https://github.com/home-assistant/core/issues/199435).
 
 When your phone stays at home, Home Assistant can wait [up to 30 minutes by default](https://github.com/home-assistant/core/blob/2026.12.4/homeassistant/components/icloud/const.py) between location checks. In Core 2026.10.4, it also contacted Apple’s Find My service every five minutes to keep the connection active. [A change in Core 2026.11.0](https://github.com/home-assistant/core/pull/186146) switched off that background refresh.
 
@@ -43,8 +57,8 @@ The refresh runs automatically when polling is enabled. Keep your usual location
 
 | What you see | What RC3 changes |
 | --- | --- |
-| You keep getting signed out, often overnight. | Refreshes the idle Find My session. If Apple rejects it, RC3 can try to recover the session before asking you to sign in. |
 | You can sign in on iCloud.com, but Home Assistant fails with `-900007`. | For a specific error before Apple checks your password, RC3 retries the initial request once. The retry does not resubmit your password or code. |
+| You keep getting signed out, often overnight. | Refreshes the idle Find My session. If Apple rejects it, RC3 can try to recover the session before asking you to sign in. |
 | You open the sign-in form or leave the password blank. | RC3 does not send your saved password to Apple. If Apple already sent you a code, you can [use that code](#signing-in-again). |
 | You submit your password twice while waiting for a code. | Keeps the first verification request active so you can still use the original code. |
 | Apple accepts your code, then the device list fails to load. | Keeps you on the existing account’s sign-in form with the password field empty. If the session is still valid, you can retry without a new code. |
@@ -68,9 +82,13 @@ The ZIP contains a modified copy of Home Assistant’s Apple iCloud integration.
 2. Check your configuration folder for `custom_components/icloud`. **If it already exists, stop.** Do not merge or overwrite another custom integration.
 3. Extract `icloud-session-fix.zip` on your computer and open the `custom_components` folder inside it. Skip GitHub’s source code archives.
 4. Copy only the `icloud` folder into `custom_components` in your Home Assistant configuration folder. Create `custom_components` if needed. If your configuration folder is `/config`, open `/config/custom_components/icloud/manifest.json` and confirm that `version` is `0.1.0rc3`.
-5. Restart Home Assistant. Keep your existing accounts under **Settings → Devices & services → Apple iCloud**. If prompted, [sign in again](#signing-in-again).
+5. Restart Home Assistant and open **Settings → Devices & services**.
 
-**After restarting**, check your trackers and their assignments under **People**. Wait for a fresh location update before relying on presence automations. If the fix works for you, your tracker should still update the next morning without another sign-in.
+**If you couldn’t finish setup**, check whether your account appears under **Apple iCloud**. If it’s missing, select **Add integration**, search for **Apple iCloud** and [follow the setup prompts](https://www.home-assistant.io/integrations/icloud/#configuration). There’s no separate “iCloud Session Fix” entry to add.
+
+**If the account is already listed**, keep it and [sign in again](#signing-in-again) if prompted. You don’t need to delete or re-add it.
+
+If you use iCloud for presence detection, check the tracker assignments under **People** and wait for a fresh location update before relying on automations.
 
 Use the release ZIP for manual installation. Marketplace can block uninstall while iCloud entries exist. Choosing **Delete and uninstall** would remove the setups you want to keep. See [Home Assistant’s Marketplace documentation](https://www.home-assistant.io/integrations/marketplace/#uninstalling-a-repository).
 
@@ -78,7 +96,7 @@ Use the release ZIP for manual installation. Marketplace can block uninstall whi
 
 **If you already have a code**
 
-Follow Home Assistant's usual reauthentication prompt. If a trusted device already shows a code, leave **Code was shown on an Apple device** enabled and enter that code. For SMS, turn the option off and request a code if needed. Leave **Request a new verification code** off when submitting the code.
+If a trusted device already shows a code, leave **Code was shown on an Apple device** enabled and enter that code. For SMS, turn the option off and request a code if needed. Leave **Request a new verification code** off when submitting the code.
 
 **If verification succeeds but your devices won’t load**
 
@@ -141,26 +159,30 @@ To start with custom integrations disabled, follow [Home Assistant’s safe mode
 
 ## Upstream pull requests
 
-**Why is this still useful on Core 2026.12.4?** The built-in integration can [recover a saved session during setup](https://github.com/home-assistant/core/releases/tag/2026.12.1), but it still leaves the [background refresh switched off](https://github.com/home-assistant/core/blob/2026.12.4/homeassistant/components/icloud/account.py). Recovery helps after Apple rejects a session. The five-minute refresh aims to keep it from expiring in the first place.
+**Why sign-in can still fail on Core 2026.12.4**
 
-Home Assistant uses a library called pyicloud to talk to Apple. The separate sign-in fix for `-900007` shipped in [pyicloud 2026.12.6](https://github.com/timlaing/pyicloud/releases/tag/2026.12.6). [Core 2026.12.4 still uses pyicloud 2026.11.1](https://github.com/home-assistant/core/blob/2026.12.4/homeassistant/components/icloud/manifest.json). RC3 handles this error locally without requiring you to update the library.
+Home Assistant uses a library called pyicloud to talk to Apple. The sign-in fix for `-900007` shipped in [pyicloud 2026.12.6](https://github.com/timlaing/pyicloud/releases/tag/2026.12.6). [Core 2026.12.4 still uses pyicloud 2026.11.1](https://github.com/home-assistant/core/blob/2026.12.4/homeassistant/components/icloud/manifest.json). RC3 handles this error locally without requiring you to update the library.
+
+**Why sign-in prompts can still return**
+
+The built-in integration can [recover a saved session during setup](https://github.com/home-assistant/core/releases/tag/2026.12.1), but it still leaves the [background refresh switched off](https://github.com/home-assistant/core/blob/2026.12.4/homeassistant/components/icloud/account.py). Recovery helps after Apple rejects a session. The five-minute refresh aims to keep it from expiring in the first place.
 
 Checked on 29 December 2026. A change merged into Home Assistant’s development branch (`dev`) may still be missing from the version you have installed.
 
 | Problem | Upstream change and status | How RC3 handles it |
 | --- | --- | --- |
+| Apple refuses to start sign-in with `-900007` | [pyicloud #643](https://github.com/timlaing/pyicloud/pull/643) shipped in pyicloud 2026.12.6. | Includes the one-time retry for manual sign-in. |
 | An idle Find My session expires | [Core #200332](https://github.com/home-assistant/core/pull/200332) is open. It proposes using pyicloud’s own five-minute refresh. | Uses a Home Assistant timer for the same purpose. |
 | A saved session fails when Home Assistant starts | [Core #194535](https://github.com/home-assistant/core/pull/194535) shipped in Core 2026.12.1. | Keeps the built-in recovery attempt during setup. |
 | Apple rejects a session during a location check | [Core #194290](https://github.com/home-assistant/core/pull/194290) merged into `dev`. | Tries to recover once during polling when the error allows it. |
 | Apple reports that an account is locked | [Core #199968](https://github.com/home-assistant/core/pull/199968) merged into `dev`. | Skips the extra recovery attempt and pauses automatic sign-in for the loaded account. |
-| Apple refuses to start sign-in with `-900007` | [pyicloud #643](https://github.com/timlaing/pyicloud/pull/643) shipped in pyicloud 2026.12.6. | Includes the one-time retry for manual sign-in. |
 | The password form reopens with credentials filled in after verification | [Core #200361](https://github.com/home-assistant/core/pull/200361) is open. | Keeps you in the existing account’s sign-in flow with a blank password field. |
 
 [Core #196917](https://github.com/home-assistant/core/pull/196917) was an earlier proposal for the five-minute refresh. We withdrew [Core #200194](https://github.com/home-assistant/core/pull/200194) in favor of #200332. RC3 retains the timer and verification changes from that work. The separate session option is specific to this project.
 
 ## Support
 
-If the problem returns, you can [open an issue](https://github.com/thomasgregg/ha-icloud-session-fix/issues) with your Core and integration versions, what you saw and roughly how long you stayed signed in. Omit account names, locations, passwords, codes and session data. Please reproduce problems with the built-in integration before reporting them to Home Assistant.
+If you still can’t sign in or the prompts return, you can [open an issue](https://github.com/thomasgregg/ha-icloud-session-fix/issues). Include your Core and integration versions and where sign-in stopped or how long it worked. Omit account names, locations, passwords, codes and session data. Please reproduce problems with the built-in integration before reporting them to Home Assistant.
 
 This project is independent of Apple and Home Assistant. The plan is to retire it once the relevant fixes ship in Home Assistant.
 
