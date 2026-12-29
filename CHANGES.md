@@ -24,8 +24,6 @@ The library can retry authentication after a session rejection, even during a pa
 - If a manual update overlaps a verification request, a replacement login alone cannot dismiss the prompt. Home Assistant keeps the original session available for verification until the replacement reads devices successfully or presents its own challenge. An explicit account lock still stops recovery.
 - Tests use Home Assistant service calls and simulated time to cover queued updates, cancellation, outages, account locks and the session that receives a verification code.
 
-[Upgrade from an earlier beta](README.md#upgrade-from-an-earlier-beta) on a [supported release](README.md#compatibility).
-
 ## Beta 3
 
 - After Apple accepts a code, a failed device lookup could reopen the initial setup form with the account credentials filled in. The [Core follow-up](https://github.com/thomasgregg/core/commit/809864c64408292445bb9d2a93ab7508ff3715a2) resumes reauthentication with a blank password. Initial setup is unchanged.

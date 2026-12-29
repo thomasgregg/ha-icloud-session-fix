@@ -2,7 +2,7 @@
 
 **A temporary fix for repeated iCloud sign-in prompts and stalled Find My trackers in Home Assistant.**
 
-When a phone stays home overnight, Home Assistant can go [up to 30 minutes by default](https://github.com/home-assistant/core/blob/2026.12.4/homeassistant/components/icloud/const.py) between location checks. Apple’s Find My session can expire in that gap. If Home Assistant [tries to recover the session](https://github.com/home-assistant/core/pull/194290) and fails, it asks you to sign in again. Until then, your home and away automations may be working with an old location.
+When a phone stays home overnight, Home Assistant can go [up to 30 minutes by default](https://github.com/home-assistant/core/blob/2026.12.4/homeassistant/components/icloud/const.py) between location checks. Apple’s Find My session can expire in that gap. If [session recovery](https://github.com/home-assistant/core/pull/194290) fails, Home Assistant asks you to sign in again. Until then, your home and away automations may be working with an old location.
 
 This integration tries to keep the session alive by contacting Find My every five minutes during longer gaps, **without requesting a new location**. It also handles a separate sign-in error (`-900007`) that can occur before Apple checks your password.
 
@@ -11,7 +11,7 @@ This integration tries to keep the session alive by contacting Find My every fiv
 
 **RC3 · Home Assistant Core 2026.12.x (stable releases only)**
 
-[Download RC3 (ZIP)](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-rc.3/icloud-session-fix.zip) · [Release notes and checksum](https://github.com/thomasgregg/ha-icloud-session-fix/releases/tag/v0.1.0-rc.3) · [Install](#installation) · [Upgrade](#upgrade-from-an-earlier-beta) · [Update warnings](#update-warnings-and-recovery) · [Recover or remove](#removal) · [Changes from Core](CHANGES.md)
+[Download RC3 (ZIP)](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-rc.3/icloud-session-fix.zip) · [Release notes and checksum](https://github.com/thomasgregg/ha-icloud-session-fix/releases/tag/v0.1.0-rc.3) · [Install](#installation) · [Update warnings](#update-warnings-and-recovery) · [Recover or remove](#removal) · [Changes from Core](CHANGES.md)
 
 ## When it may help
 
@@ -31,7 +31,7 @@ If Apple reports an account lock, **stop and [restore access with Apple](https:/
 
 RC3 supports **stable Home Assistant Core 2026.12.x** while the required library and interfaces remain compatible. [Automated tests](https://github.com/thomasgregg/ha-icloud-session-fix/actions/runs/52601088759) used simulated Apple responses on Core 2026.12.0 through 2026.12.4. Later patch numbers were simulated. You can keep the same ZIP for compatible December patches.
 
-Before a preview build or a different monthly release, [remove RC3](#removal). [Read when the update warning appears](#update-warnings-and-recovery). A missing warning does not guarantee compatibility.
+[Remove RC3](#removal) before installing a preview or another monthly release. Check the target version yourself if [no update warning appears](#update-warnings-and-recovery).
 
 ## What you are installing
 
@@ -40,28 +40,14 @@ The ZIP contains a modified copy of Home Assistant’s Apple iCloud integration.
 ## Installation
 
 1. Confirm that you are running a [supported Core version](#compatibility). Make a backup and check that you can access your configuration folder even if Home Assistant cannot start.
-2. Check your configuration folder for `custom_components/icloud`. **If it already exists, stop.** For an earlier build of this project, follow the [upgrade instructions](#upgrade-from-an-earlier-beta). Otherwise, leave the folder untouched.
+2. Check your configuration folder for `custom_components/icloud`. **If it already exists, stop.** Do not merge or overwrite another custom integration.
 3. [Download icloud-session-fix.zip](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-rc.3/icloud-session-fix.zip) from the RC3 release assets. Skip GitHub’s source code archives. Extract the ZIP on your computer and open the `custom_components` folder inside it.
-4. Copy only the `icloud` folder into `custom_components` in your Home Assistant configuration folder. Create `custom_components` if needed. If your configuration folder is `/config`, you should now have `/config/custom_components/icloud/manifest.json`.
+4. Copy only the `icloud` folder into `custom_components` in your Home Assistant configuration folder. Create `custom_components` if needed. If your configuration folder is `/config`, open `/config/custom_components/icloud/manifest.json` and confirm that `version` is `0.1.0rc3`.
 5. Restart Home Assistant. Keep your existing accounts under **Settings → Devices & services → Apple iCloud**. If prompted, [sign in again](#signing-in-again).
 
 Check your trackers and their assignments under **People**. Wait for the first location update before relying on presence automations. Check the [compatibility guidance](#compatibility) before the next Core upgrade.
 
 Use the release ZIP for manual installation. Marketplace can block uninstall while iCloud entries exist. Choosing **Delete and uninstall** would remove the setups you want to keep. See [Home Assistant’s Marketplace documentation](https://www.home-assistant.io/integrations/marketplace/#uninstalling-a-repository).
-
-<a id="upgrade-from-beta-1"></a>
-
-<a id="upgrade-from-beta-1-or-2"></a>
-
-## Upgrade from an earlier beta
-
-Use these steps only if the existing folder came from this project's earlier builds and you are on a [supported Core version](#compatibility).
-
-1. Make a backup and extract the [RC3 ZIP](https://github.com/thomasgregg/ha-icloud-session-fix/releases/download/v0.1.0-rc.3/icloud-session-fix.zip) outside your configuration folder.
-2. Move the entire existing `custom_components/icloud` folder outside `custom_components`. Copy the extracted `icloud` folder into its place. Do not merge the folders. Leave your accounts and `.storage` files alone.
-3. Check that `custom_components/icloud/manifest.json` shows `0.1.0rc3`, then restart Home Assistant. Check your trackers and wait for a fresh location update before relying on presence automations.
-
-If you need to return to the built-in integration, follow [Removal](#removal).
 
 ## Signing in again
 
@@ -87,11 +73,9 @@ RC3 watches the Core update offered by Supervisor. The warning appears in **Sett
 
 | What Supervisor shows | What RC3 does |
 | --- | --- |
-| No update or a stable December patch such as `2026.12.5` | No advance warning. An earlier warning clears when the offer disappears or changes to a supported version. |
+| No update or a stable December patch such as `2026.12.5` | No advance warning. The warning clears when the offer disappears or changes to a supported version. |
 | A preview or another monthly release such as `2027.1.0` | Shows **Check iCloud Session Fix before updating to 2027.1.0** with the offered version. You can stay on the current compatible version. Before upgrading, [remove RC3](#removal), restart and verify iCloud. |
-| Core update entity missing, disabled, unavailable or unaware of the update | No advance warning. Check the target version yourself, especially before manual updates or enabling automatic updates. |
-
-**Seeing “Remove iCloud Session Fix before updating Home Assistant” all the time?** Beta 5 and RC1 show that reminder even with no update pending. Check `version` in `custom_components/icloud/manifest.json`. On Core 2026.12.4, [upgrade to RC3](#upgrade-from-an-earlier-beta) before another stable December patch. For a different monthly release, remove the override first.
+| The Core update entity is missing, disabled, unavailable or does not show the update | No advance warning. Check the target version yourself, especially before manual updates or enabling automatic updates. |
 
 ### After updating Core
 
