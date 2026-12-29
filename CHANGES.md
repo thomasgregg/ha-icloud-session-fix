@@ -9,8 +9,8 @@ The baseline is [Apple iCloud in Core 2026.12.4](https://github.com/home-assista
 | Explicit account lock | Skip the extra session recovery attempt when Apple reports a lock. | [Core #199968](https://github.com/home-assistant/core/pull/199968) |
 | Idle Find My sessions | One Home Assistant timer schedules passive refreshes every five minutes between longer location polls. These requests use `locate=False`. They add network activity without requesting additional location fixes. | [Core #200194](https://github.com/home-assistant/core/pull/200194) |
 | Sign-in initialization | In a manual sign-in, retry initialization once for HTTP 400 with a zero iteration count and the single service error `-900007`. Respect `Retry-After`. The retry adds no password submission or code validation. | [pyicloud #643](https://github.com/timlaing/pyicloud/pull/643) |
-| Verification | Keep a current trusted-device challenge, distinguish SMS from device codes and avoid submitting a password when opening the form. | [Config flow](custom_components/icloud/config_flow.py) |
-| Recovery | Offer separate session storage per affected account and stop automatic sign-in while recovery is pending. | [Recovery](custom_components/icloud/recovery.py) |
+| Reauthentication | Opening the password form does not submit stored credentials. Home Assistant rejects empty passwords locally and preserves an active trusted-device challenge. You can still switch from SMS to a device code. | [Core #200194](https://github.com/home-assistant/core/pull/200194) · [Beta implementation](custom_components/icloud/config_flow.py) |
+| Separate session recovery (beta only) | Offer separate session storage per affected account and stop automatic sign-in while recovery is pending. | [Recovery](custom_components/icloud/recovery.py) |
 
 The manual sign-in adapter subclasses the pinned library locally. It temporarily reuses the successful sign-in page response on that one client to preserve the continuation header. It does not patch other integrations or install a fork of the library. It relies on a private pyicloud method, which is one reason the supported versions are exact.
 

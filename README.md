@@ -18,15 +18,15 @@ This cannot unlock an Apple Account, prevent every lockout or guarantee that App
 
 ## Upstream pull requests
 
-This beta adapts three fixes for Core 2026.12.4. Follow the links for the latest review and merge status.
+This beta brings fixes from three upstream pull requests to Core 2026.12.4. Follow the links for the latest review and merge status.
 
 | Pull request | What changes |
 | --- | --- |
-| [Home Assistant Core #199968](https://github.com/home-assistant/core/pull/199968) | Skip the extra session recovery attempt when Apple reports a locked account. |
-| [Home Assistant Core #200194](https://github.com/home-assistant/core/pull/200194) | Refresh idle Find My sessions between location polls without requesting another location fix. |
+| [Home Assistant Core #199968](https://github.com/home-assistant/core/pull/199968) · **Merged into dev** | Skip the extra session recovery attempt when Apple reports a locked account. |
+| [Home Assistant Core #200194](https://github.com/home-assistant/core/pull/200194) | Refresh idle Find My sessions between polls without requesting a location. Opening the password form or submitting an empty password no longer triggers sign-in. You can use the code Apple already sent to your trusted device. |
 | [pyicloud #643](https://github.com/timlaing/pyicloud/pull/643) | Retry sign-in initialization once for Apple error `-900007`, before Apple checks the password. |
 
-The [separate session option](#signing-in-again) is specific to this beta. A merged pull request can take time to reach a Home Assistant release.
+The only recovery workaround unique to this beta is the option to [use a separate session for one account](#signing-in-again). A merged pull request can take time to reach a Home Assistant release.
 
 ## Installation
 
