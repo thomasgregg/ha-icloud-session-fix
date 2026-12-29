@@ -1,0 +1,46 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 276" width="912" height="276" role="img" aria-labelledby="title description">
+  <title id="title">When Apple refuses the first sign-in request</title>
+  <desc id="description">For a specific error with code -900007, sign-in stops in Core 2026.12.4. RC3 retries the opening request once. If Apple accepts it, sign-in continues. If Apple refuses again, RC3 stops.</desc>
+  <defs>
+    <g id="signin">
+      <circle r="20" fill="#0e749e"/>
+      <path d="M1-10h7q2 0 2 2V8q0 2-2 2H1M-11 0H3M-3-6l6 6-6 6" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="refusal">
+      <rect x="-63" y="-19" width="126" height="38" rx="19" fill="#fff3dc" stroke="#e6bb76"/>
+      <circle cx="-40" r="10" fill="#894400"/>
+      <path d="M-40-5v6m0 4v-.2" stroke="#fff3dc" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+    <g id="stop">
+      <circle r="17" fill="#586e81"/>
+      <rect x="-6.5" y="-6.5" width="13" height="13" rx="2" fill="white"/>
+    </g>
+    <g id="refresh">
+      <circle r="17" fill="#087a70"/>
+      <path d="M8-1a8.3 8.3 0 0 0-15-3M-8-8v5h5M-8 1a8.3 8.3 0 0 0 15 3M8 8V3H3" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="910" height="274" rx="18" fill="#f7fafc" stroke="#d7e3ed"/>
+  <text font-family="Arial, Helvetica, sans-serif" fill="#51677a" font-size="17" x="272" y="38" text-anchor="middle">Start sign-in</text>
+  <text font-family="Arial, Helvetica, sans-serif" fill="#51677a" font-size="17" x="460" y="38" text-anchor="middle">Apple’s response</text>
+  <text font-family="Arial, Helvetica, sans-serif" fill="#51677a" font-size="17" x="728" y="38" text-anchor="middle">What happens next</text>
+  <text font-family="Arial, Helvetica, sans-serif" fill="#192f43" font-weight="600" font-size="21" x="30" y="77">Built-in iCloud</text>
+  <text font-family="Arial, Helvetica, sans-serif" fill="#51677a" font-size="17" x="30" y="102">Core 2026.12.4</text>
+  <path stroke="#97aabd" d="M272 82H640" fill="none" stroke-width="2.5" stroke-dasharray="6 7"/>
+  <use xlink:href="#signin" x="272" y="82"/>
+  <use xlink:href="#refusal" x="460" y="82"/>
+  <text font-family="Arial, Helvetica, sans-serif" fill="#894400" font-weight="600" font-size="18" x="472" y="88" text-anchor="middle">-900007</text>
+  <use xlink:href="#stop" x="640" y="82"/>
+  <text font-family="Arial, Helvetica, sans-serif" fill="#192f43" font-weight="600" font-size="20" x="672" y="89" text-anchor="start">Sign-in stops</text>
+  <path stroke="#d7e3ed" d="M30 127H882"/>
+  <text font-family="Arial, Helvetica, sans-serif" fill="#192f43" font-weight="600" font-size="21" x="30" y="164">iCloud Session Fix</text>
+  <text font-family="Arial, Helvetica, sans-serif" fill="#51677a" font-size="17" x="30" y="189">RC3</text>
+  <path stroke="#78c7bd" d="M272 170H640" fill="none" stroke-width="3"/>
+  <use xlink:href="#signin" x="272" y="170"/>
+  <use xlink:href="#refusal" x="460" y="170"/>
+  <text font-family="Arial, Helvetica, sans-serif" fill="#894400" font-weight="600" font-size="18" x="472" y="176" text-anchor="middle">-900007</text>
+  <use xlink:href="#refresh" x="640" y="170"/>
+  <text font-family="Arial, Helvetica, sans-serif" fill="#192f43" font-weight="600" font-size="20" x="672" y="177" text-anchor="start">One automatic retry</text>
+  <path stroke="#d7e3ed" d="M30 213H882"/>
+  <text font-family="Arial, Helvetica, sans-serif" fill="#192f43" font-size="19" x="456" y="250" text-anchor="middle">If Apple accepts the retry, sign-in continues. If Apple refuses again, RC3 stops.</text>
+</svg>

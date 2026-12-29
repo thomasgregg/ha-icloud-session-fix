@@ -26,7 +26,7 @@ iCloud Session Fix temporarily replaces the built-in integration. It lets you us
 
 **Your privacy**
 
-Home Assistant stores your iCloud credentials and session files locally. The integration connects directly to Apple to sign you in, verify your account and sync your iCloud data. It adds no analytics and sends no passwords, verification codes, locations or other iCloud data to this project’s maintainers. [Home Assistant’s own analytics](https://www.home-assistant.io/integrations/analytics/) are off unless you opt in.
+Home Assistant stores your iCloud credentials and session files locally. The integration connects directly to Apple to sign you in, verify your account and sync your iCloud data. It adds no analytics and sends no passwords, verification codes, locations or other iCloud data to this project’s maintainers.
 
 ## How it works
 
@@ -35,6 +35,13 @@ Home Assistant stores your iCloud credentials and session files locally. The int
 Apple can reject the very first step of sign-in, before it checks your password or sends a verification code. One such error, `-900007`, can occur during initial setup or when signing back in.
 
 For that specific response, RC3 automatically repeats the initial request **once**. It does not resubmit your password or a verification code. If Apple refuses again, RC3 stops. If Apple reports a locked account, [restore access with Apple](https://support.apple.com/en-us/102640) before trying again.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/sign-in-dark.svg">
+    <img src="docs/images/sign-in.svg" width="100%" alt="For this -900007 error, built-in iCloud stops. RC3 retries the first request once. Sign-in continues if Apple accepts and stops if Apple refuses again.">
+  </picture>
+</p>
 
 [Why the built-in integration still needs this fix](#upstream-pull-requests) · [How to finish setup](#installation)
 
