@@ -191,7 +191,7 @@ The integration checks the iCloud dependency specified by Core, verifies that th
 
 As of **29 December 2026**, [pyicloud #643](https://github.com/timlaing/pyicloud/pull/643) has shipped in [pyicloud 2026.12.6](https://github.com/timlaing/pyicloud/releases/tag/2026.12.6). [Core 2026.12.4 still uses pyicloud 2026.11.1](https://github.com/home-assistant/core/blob/2026.12.4/homeassistant/components/icloud/manifest.json), so iCloud Session Fix includes the sign-in retry without requiring a library update.
 
-The [Find My refresh](https://github.com/home-assistant/core/pull/200332) and [password form fix](https://github.com/home-assistant/core/pull/200361) are still open. A change merged into Core’s development branch (`dev`) may also be missing from your installed version.
+Five of the six fixes below have merged upstream. The [password form fix](https://github.com/home-assistant/core/pull/200361) has merged into Core’s development branch (`dev`) and isn’t in Core 2026.12.4. The [five-minute Find My refresh](https://github.com/home-assistant/core/pull/200332) is still open.
 
 <details>
 <summary>Compare the upstream changes with iCloud Session Fix</summary>
@@ -205,7 +205,7 @@ The built-in integration can [recover a saved session during setup](https://gith
 | A saved session fails when Home Assistant starts | [Core #194535](https://github.com/home-assistant/core/pull/194535) shipped in Core 2026.12.1. | Keeps the built-in recovery attempt during setup. |
 | Apple rejects a session during a location check | [Core #194290](https://github.com/home-assistant/core/pull/194290) merged into `dev`. | Tries to recover once during polling when the error allows it. |
 | Apple reports that an account is locked | [Core #199968](https://github.com/home-assistant/core/pull/199968) merged into `dev`. | Skips the extra recovery attempt and pauses automatic sign-in for the loaded account. |
-| The password form reopens with credentials filled in after verification | [Core #200361](https://github.com/home-assistant/core/pull/200361) is open. | Keeps you in the existing account’s sign-in flow with a blank password field. |
+| The password form reopens with credentials filled in after verification | [Core #200361](https://github.com/home-assistant/core/pull/200361) merged into `dev`. | Keeps you in the existing account’s sign-in flow with a blank password field. |
 
 [Core #196917](https://github.com/home-assistant/core/pull/196917) was an earlier proposal for the five-minute refresh. We withdrew [Core #200194](https://github.com/home-assistant/core/pull/200194) in favor of #200332. This project retains the timer and verification changes from that work. The separate session option is specific to this project.
 
