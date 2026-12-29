@@ -189,23 +189,26 @@ The integration checks the iCloud dependency specified by Core, verifies that th
 
 ## Upstream fixes
 
-As of **29 December 2026**, [pyicloud #643](https://github.com/timlaing/pyicloud/pull/643) has shipped in [pyicloud 2026.12.6](https://github.com/timlaing/pyicloud/releases/tag/2026.12.6). [Core 2026.12.4 still uses pyicloud 2026.11.1](https://github.com/home-assistant/core/blob/2026.12.4/homeassistant/components/icloud/manifest.json), so iCloud Session Fix includes the sign-in retry without requiring a library update.
+As of **29 December 2026**, five of the six fixes have merged upstream. Core 2026.12.4 includes the startup fix. iCloud Session Fix covers all six cases.
 
-Five of the six fixes below have merged upstream. The [password form fix](https://github.com/home-assistant/core/pull/200361) has merged into Core’s development branch (`dev`) and isn’t in Core 2026.12.4. The [five-minute Find My refresh](https://github.com/home-assistant/core/pull/200332) is still open.
+| Fix | Pull request | Upstream status | Status date | In Core 2026.12.4? |
+| --- | --- | --- | --- | :---: |
+| Recover a saved session at startup | [Core #194535](https://github.com/home-assistant/core/pull/194535) | 🟢 [Released in Core 2026.12.1](https://github.com/home-assistant/core/releases/tag/2026.12.1) | 7 Dec 2026 | **Yes** |
+| Retry sign-in once for Apple error `-900007` | [pyicloud #643](https://github.com/timlaing/pyicloud/pull/643) | 🟢 [Released in pyicloud 2026.12.6](https://github.com/timlaing/pyicloud/releases/tag/2026.12.6) | 29 Dec 2026 | No |
+| Recover a session during a location check | [Core #194290](https://github.com/home-assistant/core/pull/194290) | 🔵 Merged into `dev` | 13 Dec 2026 | No |
+| Skip recovery for locked accounts | [Core #199968](https://github.com/home-assistant/core/pull/199968) | 🔵 Merged into `dev` | 28 Dec 2026 | No |
+| Keep the correct sign-in form after verification | [Core #200361](https://github.com/home-assistant/core/pull/200361) | 🔵 Merged into `dev` | 29 Dec 2026 | No |
+| Refresh the Find My session every five minutes | [Core #200332](https://github.com/home-assistant/core/pull/200332) | 🟠 Open | 29 Dec 2026 | No |
+
+Dates refer to the release, the merge into `dev` or the opening of the pull request. [Core 2026.12.4 uses pyicloud 2026.11.1](https://github.com/home-assistant/core/blob/2026.12.4/homeassistant/components/icloud/manifest.json), so it doesn’t include the sign-in retry released in pyicloud 2026.12.6.
 
 <details>
-<summary>Compare the upstream changes with iCloud Session Fix</summary>
+<summary>How iCloud Session Fix handles these cases</summary>
 
-The built-in integration can [recover a saved session during setup](https://github.com/home-assistant/core/releases/tag/2026.12.1), but [background refresh is still off](https://github.com/home-assistant/core/blob/2026.12.4/homeassistant/components/icloud/account.py). Recovery helps after Apple rejects a session. The five-minute refresh aims to keep it from expiring between polls.
-
-| Problem | Upstream change and status | What this integration does |
-| --- | --- | --- |
-| Apple refuses to start sign-in with `-900007` | [pyicloud #643](https://github.com/timlaing/pyicloud/pull/643) shipped in pyicloud 2026.12.6. | Includes the one-time retry for manual sign-in. |
-| An idle Find My session expires | [Core #200332](https://github.com/home-assistant/core/pull/200332) is open. It proposes using pyicloud’s own five-minute refresh. | Uses a Home Assistant timer for the same purpose. |
-| A saved session fails when Home Assistant starts | [Core #194535](https://github.com/home-assistant/core/pull/194535) shipped in Core 2026.12.1. | Keeps the built-in recovery attempt during setup. |
-| Apple rejects a session during a location check | [Core #194290](https://github.com/home-assistant/core/pull/194290) merged into `dev`. | Tries to recover once during polling when the error allows it. |
-| Apple reports that an account is locked | [Core #199968](https://github.com/home-assistant/core/pull/199968) merged into `dev`. | Skips the extra recovery attempt and pauses automatic sign-in for the loaded account. |
-| The password form reopens with credentials filled in after verification | [Core #200361](https://github.com/home-assistant/core/pull/200361) merged into `dev`. | Keeps you in the existing account’s sign-in flow with a blank password field. |
+- **Startup and polling.** The integration keeps Core’s startup recovery and can try once to recover a rejected session during a location check when the error allows it.
+- **Sign-in and verification.** The integration retries the initial request once for a specific `-900007` response without resubmitting your password or code. If device loading fails after verification, you stay in the same account’s sign-in flow with a blank password field.
+- **Locked accounts.** The integration skips the extra recovery attempt and pauses automatic sign-in for the loaded account.
+- **Find My.** [Core 2026.12.4 disables background refresh](https://github.com/home-assistant/core/blob/2026.12.4/homeassistant/components/icloud/account.py). With polling enabled, iCloud Session Fix uses a Home Assistant timer to refresh the session every five minutes between location checks. This adds network requests without requesting extra locations. [Core #200332](https://github.com/home-assistant/core/pull/200332) proposes using pyicloud’s background monitor.
 
 [Core #196917](https://github.com/home-assistant/core/pull/196917) was an earlier proposal for the five-minute refresh. We withdrew [Core #200194](https://github.com/home-assistant/core/pull/200194) in favor of #200332. This project retains the timer and verification changes from that work. The separate session option is specific to this project.
 
