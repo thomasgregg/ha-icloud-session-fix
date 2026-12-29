@@ -182,11 +182,12 @@ class IcloudFlowHandler(ConfigFlow, domain=DOMAIN):
         )
         storage_path = Store(self.hass, STORAGE_VERSION, self._storage_key).path
         try:
-            self.api, challenged = await self.hass.async_add_executor_job(
+            login = await self._async_session_job(
                 self._login_without_stored_session, storage_path
             )
-        except PyiCloudAccountLockedException as retry_error:
-            return self._simple_login_error_form(retry_error, user_input, step_id)
+            if form := self._reset_stale_challenge():
+                return form
+            self.api, challenged = login
         except PyiCloudFailedLoginException as retry_error:
             _LOGGER.error("Error logging into iCloud service: %s", retry_error)
             self.api = None
@@ -303,12 +304,7 @@ class IcloudFlowHandler(ConfigFlow, domain=DOMAIN):
         self, error: Exception, user_input: Any, step_id: str
     ) -> ConfigFlowResult:
         """Return the form for a login failure with a fixed, known cause."""
-        if isinstance(error, PyiCloudAccountLockedException):
-            if self._reauth_account is not None:
-                self._reauth_account.mark_account_locked()
-            _LOGGER.error("Apple Account is locked: %s", error)
-            errors = {CONF_PASSWORD: "account_locked"}
-        elif isinstance(error, PyiCloudFailedLoginException):
+        if isinstance(error, PyiCloudFailedLoginException):
             _LOGGER.error("Error logging into iCloud service: %s", error)
             errors = {CONF_PASSWORD: "invalid_auth"}
         else:
@@ -391,7 +387,7 @@ class IcloudFlowHandler(ConfigFlow, domain=DOMAIN):
         if self.api is None:
             self._session_entry = None
             try:
-                self.api = await self.hass.async_add_executor_job(
+                self.api = await self._async_session_job(
                     partial(
                         ManualSignIn,
                         self._username,
@@ -402,6 +398,8 @@ class IcloudFlowHandler(ConfigFlow, domain=DOMAIN):
                         accept_terms=self._accept_terms,
                     )
                 )
+                if form := self._reset_stale_challenge():
+                    return form
             except SignInStartFailed:
                 self.api = None
                 _LOGGER.warning(
@@ -413,7 +411,6 @@ class IcloudFlowHandler(ConfigFlow, domain=DOMAIN):
             except PyiCloudAcceptTermsException as error:
                 return await self._async_terms_required(error)
             except (
-                PyiCloudAccountLockedException,
                 PyiCloudFailedLoginException,
                 PyiCloudConnectionException,
                 HTTPError,
@@ -456,8 +453,6 @@ class IcloudFlowHandler(ConfigFlow, domain=DOMAIN):
             return self._show_setup_form(
                 user_input, {"base": "cannot_connect"}, step_id
             )
-        except PyiCloudAccountLockedException as error:
-            return self._simple_login_error_form(error, user_input, step_id)
         except (
             PyiCloud2FARequiredException,
             PyiCloudAuthRequiredException,
@@ -630,21 +625,25 @@ class IcloudFlowHandler(ConfigFlow, domain=DOMAIN):
             and self._storage_key == STORAGE_KEY
             and user_input.get(recovery.CONF_RECOVER)
         ):
+            # A stale form must not switch the replacement account's storage.
+            account = self._reauth_account
+            if account is None or not await account.async_pause_for_recovery():
+                return self._show_setup_form(step_id="reauth_confirm")
             entry = self._get_reauth_entry()
             await recovery.status(self.hass, entry.entry_id).async_save(
                 {"confirmed": False}
             )
-            # Cancelling the form must not restart polling the rejected session.
-            await entry.runtime_data.async_shutdown()
             self._storage_key = recovery.session_key(entry.entry_id)
             self.api = None
             self._forced_2fa = False
         return await self._validate_and_create_entry(user_input, "reauth_confirm")
 
     def _session_is_current(self) -> bool:
-        """Only sessions borrowed from an entry can be invalidated by polling."""
+        """Check account ownership even when the flow created a fresh session."""
         if self._session_entry is None:
-            return True
+            return (
+                self._reauth_account is None or self._reauth_account.can_reauthenticate
+            )
         account = getattr(self._session_entry, "runtime_data", None)
         return account is not None and account.is_current_session(self.api)
 
@@ -658,7 +657,8 @@ class IcloudFlowHandler(ConfigFlow, domain=DOMAIN):
                 return None
             try:
                 return job(*args)
-            except PyiCloudAccountLockedException:
+            except PyiCloudAccountLockedException as err:
+                _LOGGER.error("Apple Account is locked: %s", err)
                 # The worker may finish after the caller was cancelled. Block
                 # polling before releasing the account, even in that case.
                 if self._session_is_current():
@@ -667,7 +667,8 @@ class IcloudFlowHandler(ConfigFlow, domain=DOMAIN):
                     self._account_locked = True
                 return None
 
-        if account is None or self._session_entry is None:
+        # A fresh login and a borrowed session write the same account files.
+        if account is None:
             return await self.hass.async_add_executor_job(run)
         try:
             return await account.async_run_find_my_job(run)
@@ -693,7 +694,11 @@ class IcloudFlowHandler(ConfigFlow, domain=DOMAIN):
         self._code_from_apple_device = True
         if locked:
             return self._show_setup_form(
-                {CONF_USERNAME: self._username},
+                {
+                    CONF_USERNAME: self._username,
+                    CONF_WITH_FAMILY: self._with_family,
+                    CONF_INCLUDE_COMPLETED: self._include_completed,
+                },
                 errors={CONF_PASSWORD: "account_locked"},
                 step_id="user" if self.source == SOURCE_USER else "reauth_confirm",
             )

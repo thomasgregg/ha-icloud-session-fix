@@ -72,7 +72,9 @@ async def test_two_accounts_and_interrupted_recovery(
         freezer.tick(timedelta(hours=1))
         async_fire_time_changed(hass)
         await hass.async_block_till_done(wait_background_tasks=True)
-        assert entry.runtime_data._closed
+        assert entry.runtime_data.api is None
+        assert not hass.config_entries.flow.async_progress_by_handler(DOMAIN)
+        startup.assert_called_once()
         await hass.config_entries.async_reload(entry.entry_id)
         await hass.async_block_till_done(wait_background_tasks=True)
         startup.assert_called_once()

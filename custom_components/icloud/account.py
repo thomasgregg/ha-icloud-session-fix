@@ -951,6 +951,16 @@ class IcloudAccount:
         self._deferred_challenge = None
         self._async_cancel_timer()
 
+    async def async_pause_for_recovery(self) -> bool:
+        """Drain the old session and stop polling, keeping manual sign-in available."""
+        async with self._find_my_lock:
+            if not self.can_reauthenticate:
+                return False
+            self._async_cancel_timer()
+            # Apply the same automatic sign-in pause as an explicit lock.
+            self.mark_account_locked()
+            return True
+
     async def async_shutdown(self) -> None:
         """Finish any request that can still write the next account's session."""
         self.async_close()
@@ -963,6 +973,14 @@ class IcloudAccount:
         return (
             self._closed
             and self._config_entry.state is not ConfigEntryState.SETUP_ERROR
+        )
+
+    @property
+    def can_reauthenticate(self) -> bool:
+        """A password login still belongs to the account that started the flow."""
+        return (
+            not self._session_closed
+            and getattr(self._config_entry, "runtime_data", None) is self
         )
 
     def is_current_session(self, api: PyiCloudService | None) -> bool:
@@ -1364,10 +1382,10 @@ class IcloudAccount:
         if timer is None and self._stop_manual_updates:
             return
         if self._account_locked:
+            # Keep the no-session timer below, without trying stored credentials.
             if not self._reauth_pending():
                 self._require_reauth()
-            return
-        if self.api is None and not self._reauth_pending():
+        elif self.api is None and not self._reauth_pending():
             # Not while the user is already being asked: retrying underneath
             # them adds failed attempts against the account, or succeeds and
             # strands the repair they were shown. Completing that flow reloads

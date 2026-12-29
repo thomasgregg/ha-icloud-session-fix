@@ -358,6 +358,38 @@ async def test_account_locked_during_login(
     assert result["result"].unique_id == USERNAME
 
 
+@pytest.mark.parametrize(
+    ("family", "completed"), [(True, False), (False, True), (True, True)]
+)
+async def test_setup_lock_preserves_options(
+    hass: HomeAssistant, service_2fa: MagicMock, family: bool, completed: bool
+) -> None:
+    """Keep the original choices but clear the password after a locked challenge."""
+    api = service_2fa.return_value
+    api.two_factor_delivery_method = "trusted_device"
+    api.validate_2fa_code.side_effect = PyiCloudAccountLockedException(
+        -20209, Mock(spec=Response)
+    )
+    flow = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_USER}
+    )
+    options = {
+        CONF_USERNAME: USERNAME,
+        CONF_WITH_FAMILY: family,
+        CONF_INCLUDE_COMPLETED: completed,
+    }
+    challenge = await hass.config_entries.flow.async_configure(
+        flow["flow_id"], {**options, CONF_PASSWORD: PASSWORD}
+    )
+    assert challenge["step_id"] == CONF_VERIFICATION_CODE
+    result = await hass.config_entries.flow.async_configure(
+        flow["flow_id"], {CONF_VERIFICATION_CODE: "123456"}
+    )
+    assert result["step_id"] == "user"
+    assert result["errors"] == {CONF_PASSWORD: "account_locked"}
+    assert result["data_schema"]({}) == {**options, CONF_PASSWORD: ""}
+
+
 @pytest.mark.usefixtures("service_authenticated")
 async def test_connection_error(hass: HomeAssistant) -> None:
     """Test when iCloud is unreachable during login."""
@@ -1288,7 +1320,9 @@ async def test_password_update(hass: HomeAssistant) -> None:
         domain=DOMAIN, data=MOCK_CONFIG, entry_id="test", unique_id=USERNAME
     )
     config_entry.add_to_hass(hass)
-    config_entry.runtime_data = MagicMock(api=None)
+    config_entry.runtime_data = MagicMock(
+        api=None, async_run_find_my_job=hass.async_add_executor_job
+    )
 
     result = await config_entry.start_reauth_flow(hass)
     assert result["type"] is FlowResultType.FORM
@@ -1309,7 +1343,9 @@ async def test_reauth_device_failure_after_verification(
     """A failed device read after verification must stay in reauthentication."""
     entry = MockConfigEntry(domain=DOMAIN, data=MOCK_CONFIG, unique_id=USERNAME)
     entry.add_to_hass(hass)
-    entry.runtime_data = MagicMock(api=None)
+    entry.runtime_data = MagicMock(
+        api=None, async_run_find_my_job=hass.async_add_executor_job
+    )
     service = service_2fa.return_value
     service.two_factor_delivery_method = "trusted_device"
     _accept_2fa_code(service)
@@ -1399,7 +1435,9 @@ async def test_password_update_wrong_password(
         unique_id=USERNAME,
     )
     config_entry.add_to_hass(hass)
-    config_entry.runtime_data = MagicMock(api=None)
+    config_entry.runtime_data = MagicMock(
+        api=None, async_run_find_my_job=hass.async_add_executor_job
+    )
 
     result = await config_entry.start_reauth_flow(hass)
     assert result["type"] is FlowResultType.FORM
@@ -1428,7 +1466,9 @@ async def test_accept_terms_during_reauth(hass: HomeAssistant) -> None:
         domain=DOMAIN, data=MOCK_CONFIG, entry_id="test", unique_id=USERNAME
     )
     config_entry.add_to_hass(hass)
-    config_entry.runtime_data = MagicMock(api=None)
+    config_entry.runtime_data = MagicMock(
+        api=None, async_run_find_my_job=hass.async_add_executor_job
+    )
 
     with patch(
         "custom_components.icloud.config_flow.ManualSignIn",

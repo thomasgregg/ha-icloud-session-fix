@@ -52,7 +52,9 @@ async def test_local_reauth_replay(hass, tmp_path, previous):
         domain=DOMAIN, data=MOCK_CONFIG, entry_id="offline", unique_id=USERNAME
     )
     entry.add_to_hass(hass)
-    entry.runtime_data = MagicMock(api=None)
+    entry.runtime_data = MagicMock(
+        api=None, async_run_find_my_job=hass.async_add_executor_job
+    )
     with (
         patch.object(requests.Session, "request", response),
         patch("custom_components.icloud.config_flow.Store") as store,
