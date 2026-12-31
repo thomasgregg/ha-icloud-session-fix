@@ -77,11 +77,26 @@ Home Assistant stores your iCloud credentials and session files locally. The int
 
 **[Download iCloud Session Fix (ZIP)](https://github.com/thomasgregg/ha-icloud-session-fix/releases/latest/download/icloud-session-fix.zip)** · [Release notes and checksum](https://github.com/thomasgregg/ha-icloud-session-fix/releases/latest)
 
-1. Check [compatibility](#compatibility), make a backup and confirm you can access your Home Assistant configuration folder.
-2. Look for `custom_components/icloud` in that folder. If you’re updating this project, move its old `icloud` folder outside `custom_components` first. Keep your entries and session files. **If the folder belongs to another integration or you’re unsure, stop.** Never merge folders.
+**Already using the built-in Apple iCloud integration?** You won't normally have an `icloud` folder under `custom_components`. That's expected: the built-in integration is part of Home Assistant Core. This ZIP installs a temporary replacement in that folder. You do not need to uninstall Apple iCloud or remove your accounts.
+
+1. Check [compatibility](#compatibility), make a backup and [locate your Home Assistant configuration folder](https://www.home-assistant.io/docs/configuration/#to-find-the-configuration-directory) (the folder containing `configuration.yaml`).
+2. Open `custom_components` in your configuration folder, or create it if it doesn't exist.
+   - **No `icloud` folder?** Continue to the next step.
+   - **Updating iCloud Session Fix?** Move the old `icloud` folder outside `custom_components` first. Keep your entries and session files. **If the folder belongs to another integration or you're unsure, stop.** Never merge folders.
 3. Extract `icloud-session-fix.zip` on your computer. Open the `custom_components` folder inside the ZIP. Skip GitHub’s source code archives.
-4. Copy only the `icloud` folder into your Home Assistant `custom_components` directory. Create that directory if needed. If your configuration folder is `/config`, check that `/config/custom_components/icloud/manifest.json` shows the version listed in the release notes.
-5. Restart Home Assistant and open **Settings → Devices & services**.
+4. Copy only the `icloud` folder from the extracted ZIP into your Home Assistant `custom_components` directory. If your configuration folder is `/config`, the result should look like this:
+
+   ```text
+   /config/
+   ├── configuration.yaml
+   └── custom_components/
+       └── icloud/
+           ├── manifest.json
+           └── ...
+   ```
+
+   Check that `manifest.json` shows the version listed in the release notes.
+5. Restart Home Assistant and open **Settings → Devices & services**. Home Assistant now loads the temporary replacement instead of its built-in Apple iCloud integration.
 
 - **Apple iCloud account already listed?** Keep it and [sign in again](#sign-in-and-troubleshooting) if prompted.
 - **Account missing?** Select **Add integration**, search for **Apple iCloud** and [follow the setup prompts](https://www.home-assistant.io/integrations/icloud/#configuration). There’s no separate “iCloud Session Fix” entry.
